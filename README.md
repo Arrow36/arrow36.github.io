@@ -33,7 +33,6 @@
 ## 🔧 嵌入式硬件、Linux 移植与驱动修复 / Hardware, Linux & Drivers
 
 - **[c10h-sk-l1001-s905l3a-armbian-fnos](https://github.com/Arrow36/c10h-sk-l1001-s905l3a-armbian-fnos)** — 天翼智屏 C10H (创维 SK-L1001 / S905L3A) Armbian 桌面与飞牛 fnOS 适配
-- **[tianyi-c10h-skyworth-SK-L1001-mod](https://github.com/Arrow36/tianyi-c10h-skyworth-SK-L1001-mod)** — 天翼智屏 C10H 免拆机破解、无线 Root ADB 保活与 IPTV 直播源提取指南
 - **[FoloToy_AI_Passport_Rescue_GPIO18_19](https://github.com/Arrow36/FoloToy_AI_Passport_Rescue_GPIO18_19)** — FoloToy AI Passport (ESP32-C3) GPIO18/19 失联 WinUSB + OpenOCD JTAG 救砖指南
 - **[ai-passport-csi-esp32c3](https://github.com/Arrow36/ai-passport-csi-esp32c3)** — 基于 ESP32-C3 的便携式 Wi-Fi CSI 信道感知与环境扰动观察仪
 - **[kindle4-flip-clock](https://github.com/Arrow36/kindle4-flip-clock)** — Kindle 4 Non-Touch (K4NT) 全屏电子墨水翻页时钟 KUAL 插件
