@@ -14,6 +14,9 @@ import urllib.request
 
 OWNER = "Arrow36"
 SITE_REPO = "arrow36.github.io"
+PRIMARY_SITE_URL = "https://git.arrow36.com/"
+MIRROR_SITE_URL = "https://arrow36.github.io/"
+
 ROOT_DIR = Path(__file__).resolve().parent.parent
 PINNED_JSON_PATH = ROOT_DIR / "pinned.json"
 INDEX_HTML_PATH = ROOT_DIR / "index.html"
@@ -76,12 +79,13 @@ GRID_RE = re.compile(
     re.S,
 )
 ARTICLE_RE = re.compile(r"<article\b([^>]*)>(.*?)</article>", re.S)
+JSONLD_RE = re.compile(r'(<script type="application/ld\+json">\s*).*?(\s*</script>)', re.S)
 
 
 def _github_headers(token: str | None = None, accept: str = "application/vnd.github+json") -> dict[str, str]:
     headers = {
         "Accept": accept,
-        "User-Agent": "arrow36-repo-sync/2.0",
+        "User-Agent": "arrow36-repo-sync/3.0",
     }
     if token:
         headers["Authorization"] = f"Bearer {token}"
@@ -116,7 +120,7 @@ def fetch_pinned_via_html() -> list[str]:
     req = urllib.request.Request(
         f"https://github.com/{OWNER}",
         headers={
-            "User-Agent": "Mozilla/5.0 (compatible; arrow36-repo-sync/2.0)",
+            "User-Agent": "Mozilla/5.0 (compatible; arrow36-repo-sync/3.0)",
             "Accept-Language": "en-US,en;q=0.9",
         },
     )
@@ -225,7 +229,7 @@ def fetch_all_repos(token: str) -> list[dict]:
         snapshots.append(repo)
 
     snapshots.sort(key=lambda r: r.get("created_at", ""), reverse=True)
-    if len(snapshots) < 20:
+    if len(snapshots) < 10:
         raise RuntimeError(f"Fetched too few repositories ({len(snapshots)}); aborting to protect existing site.")
     return snapshots
 
@@ -279,8 +283,30 @@ def build_card_inner(repo: dict) -> str:
     )
 
 
-def _sync_existing_card_body(inner_html: str, repo: dict, prev_repo: dict | None) -> str:
+def _sync_existing_card_body(inner_html: str, repo: dict, prev_repo: dict | None, category: str) -> str:
     updated = inner_html
+
+    # Always upgrade live web cards to Live Web badge if still using a non-live badge
+    if repo["is_live"] or category == "web":
+        updated = re.sub(
+            r'<span class="cat-badge">[^<]*</span>',
+            '<span class="cat-badge is-live">Live Web</span>',
+            updated,
+            count=1,
+        )
+    else:
+        # Upgrade generic placeholder badge or changed cat_badge
+        badge_changed = prev_repo is not None and prev_repo.get("cat_badge") != repo["cat_badge"]
+        is_generic_media = '<span class="cat-badge">Media</span>' in updated and repo["cat_badge"] != "Media"
+        if badge_changed or is_generic_media:
+            badge_esc = html_lib.escape(repo["cat_badge"])
+            updated = re.sub(
+                r'<span class="cat-badge(?:\s+is-live)?">[^<]*</span>',
+                f'<span class="cat-badge">{badge_esc}</span>',
+                updated,
+                count=1,
+            )
+
     if prev_repo is not None:
         if prev_repo.get("description") != repo["description"] and repo["description"]:
             desc_esc = html_lib.escape(repo["description"])
@@ -299,6 +325,14 @@ def _sync_existing_card_body(inner_html: str, repo: dict, prev_repo: dict | None
                 updated,
                 count=1,
                 flags=re.S,
+            )
+        if prev_repo.get("language") != repo["language"] and repo["language"] != "Open Source":
+            lang_esc = html_lib.escape(repo["language"])
+            updated = re.sub(
+                r'(<span class="lang-badge">).*?(</span>)',
+                lambda m: m.group(1) + lang_esc + m.group(2),
+                updated,
+                count=1,
             )
         if prev_repo.get("homepage") != repo["homepage"] or prev_repo.get("has_pages") != repo["has_pages"]:
             actions_html = _render_actions_inner(repo)
@@ -321,11 +355,92 @@ def _sync_existing_card_body(inner_html: str, repo: dict, prev_repo: dict | None
     return updated
 
 
+def build_jsonld(rendered_items: list[dict], repos_by_name: dict[str, dict]) -> str:
+    list_elements: list[dict] = []
+    for pos, item in enumerate(rendered_items, start=1):
+        repo = repos_by_name[item["name"]]
+        desc = repo["description"] or f"Open-source project by {OWNER}."
+        if repo["is_live"] and repo["homepage"]:
+            haystack = f"{repo['name']} {desc} {' '.join(repo['topics'])}".lower()
+            if any(k in haystack for k in ("film", "noise", "audio", "music", "visualizer", "spectrum")):
+                app_cat = "MultimediaApplication"
+            elif any(k in haystack for k in ("cash", "finance", "change")):
+                app_cat = "FinanceApplication"
+            elif any(k in haystack for k in ("atlas", "suzhou", "timeline", "dictionary")):
+                app_cat = "ReferenceApplication"
+            else:
+                app_cat = "UtilitiesApplication"
+            entry = {
+                "@type": "SoftwareApplication",
+                "name": repo["name"],
+                "applicationCategory": app_cat,
+                "operatingSystem": "Web Browser",
+                "url": repo["homepage"],
+                "codeRepository": repo["html_url"],
+                "description": desc,
+                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+            }
+        else:
+            entry = {
+                "@type": "SoftwareSourceCode",
+                "name": repo["name"],
+                "programmingLanguage": repo["language"],
+                "codeRepository": repo["html_url"],
+                "url": repo["html_url"],
+                "description": desc,
+            }
+        list_elements.append({"@type": "ListItem", "position": pos, "item": entry})
+
+    graph = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "ProfilePage",
+                "@id": f"{PRIMARY_SITE_URL}#profile",
+                "url": PRIMARY_SITE_URL,
+                "name": "Arrow36 — Open Source Developer & Local-First Web Tools",
+                "inLanguage": ["zh-CN", "en"],
+                "mainEntity": {
+                    "@type": "Person",
+                    "@id": f"https://github.com/{OWNER}#person",
+                    "name": OWNER,
+                    "url": PRIMARY_SITE_URL,
+                    "sameAs": [
+                        f"https://github.com/{OWNER}",
+                        MIRROR_SITE_URL,
+                    ],
+                    "knowsAbout": [
+                        "WebGPU",
+                        "WebAssembly",
+                        "Local-First Web Applications",
+                        "Canon CR3 CinemaDNG",
+                        "iPhone Live Photo",
+                        "Embedded Linux",
+                        "ESP32-C3 Wi-Fi CSI",
+                        "Android TV",
+                        "Bluetooth RFCOMM",
+                        "Korean NLP",
+                    ],
+                },
+            },
+            {
+                "@type": "ItemList",
+                "@id": f"{PRIMARY_SITE_URL}#projects",
+                "name": "Arrow36 Open Source Software & Tools",
+                "numberOfItems": len(list_elements),
+                "itemListElement": list_elements,
+            },
+        ],
+    }
+    raw_json = json.dumps(graph, ensure_ascii=False, indent=2)
+    return "\n".join("  " + line if line else "" for line in raw_json.splitlines())
+
+
 def update_index_html(
     pinned_names: list[str],
     repo_snapshots: list[dict],
     prev_repos_by_name: dict[str, dict],
-) -> bool:
+) -> tuple[bool, list[dict]]:
     original_text = INDEX_HTML_PATH.read_text(encoding="utf-8")
     normalized = original_text.replace("\r\n", "\n")
 
@@ -335,8 +450,8 @@ def update_index_html(
 
     grid_open, grid_inner, grid_close = grid_match.groups()
     article_matches = ARTICLE_RE.findall(grid_inner)
-    if len(article_matches) < 20:
-        raise RuntimeError(f"Expected >= 20 project cards in #projectGrid, found {len(article_matches)}")
+    if len(article_matches) < 10:
+        raise RuntimeError(f"Expected >= 10 project cards in #projectGrid, found {len(article_matches)}")
 
     repos_by_name = {r["name"]: r for r in repo_snapshots}
     pinned_rank = {name: i for i, name in enumerate(pinned_names)}
@@ -348,7 +463,6 @@ def update_index_html(
             raise RuntimeError(f"Missing card title link on card index {idx}")
         repo_name = html_lib.unescape(title_match.group(1)).strip()
 
-        # Drop deleted/private repositories no longer in public GitHub list
         if repo_name not in repos_by_name:
             continue
 
@@ -359,11 +473,8 @@ def update_index_html(
 
         repo = repos_by_name[repo_name]
         prev_repo = prev_repos_by_name.get(repo_name)
-        if prev_repo is not None and (
-            prev_repo.get("homepage") != repo["homepage"] or prev_repo.get("has_pages") != repo["has_pages"]
-        ):
-            if repo["is_live"]:
-                category = "web"
+        if repo["is_live"]:
+            category = "web"
 
         order_match = re.search(r'data-default-order="(\d+)"', attrs_str)
         default_order = int(order_match.group(1)) if order_match else idx
@@ -374,7 +485,7 @@ def update_index_html(
             inner_html,
             flags=re.S,
         )
-        cleaned_inner = _sync_existing_card_body(cleaned_inner, repo, prev_repo)
+        cleaned_inner = _sync_existing_card_body(cleaned_inner, repo, prev_repo, category)
 
         existing_cards[repo_name] = {
             "name": repo_name,
@@ -385,7 +496,6 @@ def update_index_html(
             "inner_html": cleaned_inner,
         }
 
-    # Add newly created repositories not yet present in index.html
     for repo in repo_snapshots:
         name = repo["name"]
         if name in existing_cards:
@@ -399,14 +509,14 @@ def update_index_html(
             "inner_html": build_card_inner(repo),
         }
 
-    # Compute canonical default-order slots: grouped by category, newest additions first within category,
-    # then older cards preserving their existing relative order.
     ordered_for_default = sorted(
         existing_cards.values(),
         key=lambda c: (
             CATEGORY_ORDER.get(c["category"], 9),
             0 if c["is_new"] else 1,
-            -int(datetime.fromisoformat(c["created_at"].replace("Z", "+00:00")).timestamp()) if (c["is_new"] and c["created_at"]) else 0,
+            -int(datetime.fromisoformat(c["created_at"].replace("Z", "+00:00")).timestamp())
+            if (c["is_new"] and c["created_at"])
+            else 0,
             c["old_order"],
             c["name"].lower(),
         ),
@@ -414,7 +524,6 @@ def update_index_html(
     for new_idx, item in enumerate(ordered_for_default):
         item["default_order"] = new_idx
 
-    # Final DOM order: pinned repos first (exact GitHub pin order), then remaining by default_order
     rendered_items = sorted(
         ordered_for_default,
         key=lambda c: (
@@ -460,6 +569,10 @@ def update_index_html(
     new_grid_block = f"{grid_open}\n" + "\n\n".join(rendered_blocks) + f"\n{grid_close}"
     updated = normalized[: grid_match.start()] + new_grid_block + normalized[grid_match.end() :]
 
+    # Update JSON-LD structured data dynamically
+    jsonld_body = build_jsonld(rendered_items, repos_by_name)
+    updated = JSONLD_RE.sub(lambda m: m.group(1) + jsonld_body + "\n  </script>", updated, count=1)
+
     # Synchronize all counts across meta tags, topbar, stats bar, filter pills, and empty state
     updated = re.sub(r"Explore \d+\+ open-source tools", f"Explore {total_count}+ open-source tools", updated, count=1)
     updated = re.sub(
@@ -488,7 +601,7 @@ def update_index_html(
         count=1,
     )
     updated = re.sub(
-        r'(data-filter="all">全部 \()\d+(\)<)',
+        r'(data-filter="all"[^>]*>全部 \()\d+(\)<)',
         rf"\g<1>{total_count}\g<2>",
         updated,
         count=1,
@@ -501,25 +614,25 @@ def update_index_html(
         flags=re.S,
     )
     updated = re.sub(
-        r'(data-filter="web">🌐 在线 Web 工具 \()\d+(\)<)',
+        r'(data-filter="web"[^>]*>🌐 在线 Web 工具 \()\d+(\)<)',
         rf"\g<1>{cat_counts.get('web', 0)}\g<2>",
         updated,
         count=1,
     )
     updated = re.sub(
-        r'(data-filter="media">🎬 影像与桌面工具 \()\d+(\)<)',
+        r'(data-filter="media"[^>]*>🎬 影像与桌面工具 \()\d+(\)<)',
         rf"\g<1>{cat_counts.get('media', 0)}\g<2>",
         updated,
         count=1,
     )
     updated = re.sub(
-        r'(data-filter="hardware">🔧 硬件与 Linux 移植 \()\d+(\)<)',
+        r'(data-filter="hardware"[^>]*>🔧 硬件与 Linux 移植 \()\d+(\)<)',
         rf"\g<1>{cat_counts.get('hardware', 0)}\g<2>",
         updated,
         count=1,
     )
     updated = re.sub(
-        r'(data-filter="nlp">📚 语言与 AI 技能 \()\d+(\)<)',
+        r'(data-filter="nlp"[^>]*>📚 语言与 AI 技能 \()\d+(\)<)',
         rf"\g<1>{cat_counts.get('nlp', 0)}\g<2>",
         updated,
         count=1,
@@ -534,98 +647,80 @@ def update_index_html(
     if updated != normalized:
         with INDEX_HTML_PATH.open("w", encoding="utf-8", newline="\n") as fh:
             fh.write(updated)
-        return True
-    return False
+        return True, ordered_for_default
+    return False, ordered_for_default
 
 
-def update_sitemap_xml(repo_snapshots: list[dict]) -> bool:
-    if not SITEMAP_XML_PATH.exists():
-        return False
-
-    original = SITEMAP_XML_PATH.read_text(encoding="utf-8").replace("\r\n", "\n")
-    existing_locs = set(re.findall(r"<loc>\s*([^<\s]+)\s*</loc>", original))
+def update_sitemap_xml() -> bool:
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-
-    new_entries: list[str] = []
-    for repo in repo_snapshots:
-        hp = repo["homepage"]
-        if not hp.startswith("https://arrow36.github.io/"):
-            continue
-        loc = hp if hp.endswith("/") else f"{hp}/"
-        if loc in existing_locs:
-            continue
-        existing_locs.add(loc)
-        new_entries.append(
-            "  <url>\n"
-            f"    <loc>{html_lib.escape(loc)}</loc>\n"
-            f"    <lastmod>{today}</lastmod>\n"
-            "    <changefreq>monthly</changefreq>\n"
-            "    <priority>0.8</priority>\n"
-            "  </url>"
-        )
-
-    if not new_entries:
-        return False
-
-    updated = original.replace("</urlset>", "\n".join(new_entries) + "\n</urlset>")
-    if updated != original:
+    content = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        "  <url>\n"
+        f"    <loc>{PRIMARY_SITE_URL}</loc>\n"
+        f"    <lastmod>{today}</lastmod>\n"
+        "    <changefreq>weekly</changefreq>\n"
+        "    <priority>1.0</priority>\n"
+        "  </url>\n"
+        "</urlset>\n"
+    )
+    existing = SITEMAP_XML_PATH.read_text(encoding="utf-8").replace("\r\n", "\n") if SITEMAP_XML_PATH.exists() else ""
+    if existing != content:
         with SITEMAP_XML_PATH.open("w", encoding="utf-8", newline="\n") as fh:
-            fh.write(updated)
+            fh.write(content)
         return True
     return False
 
 
-def update_readme_md(repo_snapshots: list[dict]) -> bool:
-    if not README_MD_PATH.exists():
-        return False
+def update_readme_md(ordered_items: list[dict], repos_by_name: dict[str, dict], pinned_names: list[str]) -> bool:
+    pinned_set = set(pinned_names)
+    by_cat: dict[str, list[dict]] = {"web": [], "media": [], "hardware": [], "nlp": []}
+    for item in ordered_items:
+        cat = item["category"]
+        if cat in by_cat:
+            by_cat[cat].append(repos_by_name[item["name"]])
 
-    original = README_MD_PATH.read_text(encoding="utf-8").replace("\r\n", "\n")
-    valid_names = {r["name"] for r in repo_snapshots}
+    def clean_desc(repo: dict) -> str:
+        return " ".join((repo["description"] or f"Open-source project by {OWNER}.").split())
 
-    # Remove lines referencing deleted/private repos (never touching profile or ?tab=repositories links)
-    filtered_lines: list[str] = []
-    repo_link_re = re.compile(rf"https://github\.com/{OWNER}/([A-Za-z0-9_.-]+)")
-    for line in original.splitlines():
-        m = repo_link_re.search(line)
-        if m and m.group(1) not in valid_names:
-            continue
-        filtered_lines.append(line)
-    updated = "\n".join(filtered_lines) + ("\n" if original.endswith("\n") else "")
+    lines: list[str] = [
+        "# Arrow36 Open Source Portfolio · 独立开发者作品集",
+        "",
+        f"🌐 **主站 / Primary Live Site (Cloudflare Pages):** [{PRIMARY_SITE_URL}]({PRIMARY_SITE_URL})  ",
+        f"🪞 **镜像 / GitHub Pages Mirror:** [{MIRROR_SITE_URL}]({MIRROR_SITE_URL})  ",
+        f"🗺️ **站点地图 / Sitemap:** [{PRIMARY_SITE_URL}sitemap.xml]({PRIMARY_SITE_URL}sitemap.xml)",
+        "",
+        f"本仓库托管了 [{OWNER}](https://github.com/{OWNER}) 的个人开源项目导航主页（共 {len(ordered_items)} 个公开项目，已接入 GitHub Actions 自动同步仓库与 Pinned 置顶列表），采用 Apple 液态玻璃 + G2 连续曲率设计，并内置完整的 SEO 元数据与自动生成的 `JSON-LD` 结构化数据。",
+        "",
+        "---",
+        "",
+        f"## 🌐 在线 Web 工具 / Live Web Apps ({len(by_cat['web'])})",
+        "",
+        "| 项目 | 在线体验 | 简介 |",
+        "| --- | --- | --- |",
+    ]
+    for repo in by_cat["web"]:
+        pin_mark = " 📌" if repo["name"] in pinned_set else ""
+        desc = clean_desc(repo).replace("|", "\\|")
+        hp = repo["homepage"] or f"{MIRROR_SITE_URL}{repo['name']}/"
+        lines.append(f"| [{repo['name']}]({repo['html_url']}){pin_mark} | [Launch ↗]({hp}) | {desc} |")
 
-    section_headers = {
-        "web": ("## 🌐 在线 Web 工具 / Live Web Apps (GitHub Pages)", "## 🎬"),
-        "media": ("## 🎬 影像、音频与桌面应用 / Media, Audio & Desktop Apps", "## 🔧"),
-        "hardware": ("## 🔧 嵌入式硬件、Linux 移植与驱动修复 / Hardware, Linux & Drivers", "## 📚"),
-        "nlp": ("## 📚 语言工具与 AI 技能 / NLP & AI Agent Skills", None),
-    }
+    sections = [
+        ("media", f"## 🎬 影像、音频与桌面应用 / Media, Audio & Desktop Apps ({len(by_cat['media'])})"),
+        ("hardware", f"## 🔧 嵌入式硬件、Linux 移植与驱动修复 / Hardware, Linux & Drivers ({len(by_cat['hardware'])})"),
+        ("nlp", f"## 📚 语言工具与 AI 技能 / NLP & AI Agent Skills ({len(by_cat['nlp'])})"),
+    ]
+    for cat_key, heading in sections:
+        lines.extend(["", heading, ""])
+        for repo in by_cat[cat_key]:
+            pin_mark = " 📌" if repo["name"] in pinned_set else ""
+            lines.append(f"- **[{repo['name']}]({repo['html_url']})**{pin_mark} — {clean_desc(repo)}")
 
-    # Process chronological ascending so newest items end up prepended right below section intro or appended cleanly
-    for repo in sorted(repo_snapshots, key=lambda r: r.get("created_at", "")):
-        name = repo["name"]
-        if f"[{name}](" in updated:
-            continue
-
-        cat = repo["category"]
-        header, next_header = section_headers.get(cat, section_headers["media"])
-        desc = " ".join((repo["description"] or f"Open-source project by {OWNER}.").split())
-
-        if cat == "web" and repo["homepage"]:
-            safe_desc = desc.replace("|", "\\|")
-            entry = f"| [{name}]({repo['html_url']}) | [Launch ↗]({repo['homepage']}) | {safe_desc} |"
-        else:
-            entry = f"- **[{name}]({repo['html_url']})** — {desc}"
-
-        if next_header and next_header in updated:
-            idx = updated.index(next_header)
-            before = updated[:idx].rstrip("\n")
-            after = updated[idx:]
-            updated = before + "\n" + entry + "\n\n" + after
-        elif header in updated:
-            updated = updated.rstrip("\n") + "\n" + entry + "\n"
-
-    if updated != original:
+    content = "\n".join(lines) + "\n"
+    existing = README_MD_PATH.read_text(encoding="utf-8").replace("\r\n", "\n") if README_MD_PATH.exists() else ""
+    if existing != content:
         with README_MD_PATH.open("w", encoding="utf-8", newline="\n") as fh:
-            fh.write(updated)
+            fh.write(content)
         return True
     return False
 
@@ -660,12 +755,14 @@ def main() -> int:
         print(f"Repositories ({len(repo_snapshots)}) and pinned items ({len(pinned_names)}) unchanged.")
         return 0
 
-    html_changed = update_index_html(pinned_names, repo_snapshots, prev_repos_by_name)
-    sitemap_changed = update_sitemap_xml(repo_snapshots)
-    readme_changed = update_readme_md(repo_snapshots)
+    repos_by_name = {r["name"]: r for r in repo_snapshots}
+    html_changed, ordered_items = update_index_html(pinned_names, repo_snapshots, prev_repos_by_name)
+    sitemap_changed = update_sitemap_xml()
+    readme_changed = update_readme_md(ordered_items, repos_by_name, pinned_names)
 
     payload = {
         "owner": OWNER,
+        "siteUrl": PRIMARY_SITE_URL,
         "updatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "pinned": pinned_names,
         "repos": repo_snapshots,

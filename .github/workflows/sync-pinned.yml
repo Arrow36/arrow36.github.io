@@ -2,25 +2,39 @@ name: Sync GitHub Pinned Repositories
 
 on:
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '0 */6 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: sync-pinned
+  cancel-in-progress: true
+
 jobs:
   sync-pinned:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - name: Checkout repository
+      - name: Checkout text files only (skip large audio blobs)
         uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            index.html
+            pinned.json
+            sitemap.xml
+            README.md
+            scripts/sync_pinned.py
+          sparse-checkout-cone-mode: false
+          filter: blob:none
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
-      - name: Sync all public repositories and pinned items from GitHub
+      - name: Sync all public repositories, pinned items, JSON-LD, README & sitemap
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/sync_pinned.py

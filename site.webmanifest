@@ -1,0 +1,22 @@
+{
+  "name": "Arrow36 · Open Source Hub",
+  "short_name": "Arrow36",
+  "description": "Arrow36 独立开发者作品集与本地优先工具箱（WebGPU / WASM / 影像处理 / 嵌入式 Linux / ESP32）",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f8fc",
+  "theme_color": "#eef5fc",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

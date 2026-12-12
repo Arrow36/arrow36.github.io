@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://arrow36.github.io/sitemap.xml
+Sitemap: https://git.arrow36.com/sitemap.xml
