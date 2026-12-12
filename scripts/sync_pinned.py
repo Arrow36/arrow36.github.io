@@ -581,16 +581,21 @@ def update_index_html(
         updated,
         count=1,
     )
-    updated = re.sub(r"GitHub \(\d+ Repos\) ↗", f"GitHub ({total_count} Repos) ↗", updated, count=1)
     updated = re.sub(
-        r"<strong>\d+</strong>\s*开源项目 / Repositories",
-        f"<strong>{total_count}</strong> 开源项目 / Repositories",
+        r'(GitHub \()\d+((?:<span class="repo-word">)? Repos(?:</span>)?\) ↗)',
+        rf"\g<1>{total_count}\g<2>",
         updated,
         count=1,
     )
     updated = re.sub(
-        r"<strong>\d+</strong>\s*在线即用 Web 应用 / Live Pages",
-        f"<strong>{live_count}</strong> 在线即用 Web 应用 / Live Pages",
+        r'(<strong[^>]*id="statTotalRepos"[^>]*>)\d+(</strong>)',
+        rf"\g<1>{total_count}\g<2>",
+        updated,
+        count=1,
+    )
+    updated = re.sub(
+        r'(<strong[^>]*id="statLiveApps"[^>]*>)\d+(</strong>)',
+        rf"\g<1>{live_count}\g<2>",
         updated,
         count=1,
     )
