@@ -44,6 +44,6 @@
 
 ## 📚 语言工具与 AI 技能 / NLP & AI Agent Skills (3)
 
-- **[Hangul-Hanja-mixed-script](https://github.com/Arrow36/Hangul-Hanja-mixed-script)** 📌 — Hangul → Hanja mixed-script converter · 국한문혼용 변환기 · 韩文→汉谚混写转换器 | Dictionary, etymology & homonym selection
-- **[Hangul-Hanja-mixed-script-CF](https://github.com/Arrow36/Hangul-Hanja-mixed-script-CF)** — Serverless Hangul-to-Hanja mixed-script converter on Cloudflare Workers + D1 + Kiwi WASM | 基于 Cloudflare 免费架构的韩汉混写转换器 (국한문혼용 변환기)
+- **[Hangul-Hanja-mixed-script](https://github.com/Arrow36/Hangul-Hanja-mixed-script)** — Hangul → Hanja mixed-script converter · 국한문혼용 변환기 · 韩文→汉谚混写转换器 | Dictionary, etymology & homonym selection
+- **[Hangul-Hanja-mixed-script-CF](https://github.com/Arrow36/Hangul-Hanja-mixed-script-CF)** 📌 — Serverless Hangul-to-Hanja mixed-script converter on Cloudflare Workers + D1 + Kiwi WASM | 基于 Cloudflare 免费架构的韩汉混写转换器 (국한문혼용 변환기)
 - **[web-app-icon](https://github.com/Arrow36/web-app-icon)** — AI Agent Skill for configuring & fixing iOS Safari 'Add to Home Screen' icons (apple-touch-icon) and PWA web app manifests | iPhone 主屏幕图标配置与修复 AI 技能
