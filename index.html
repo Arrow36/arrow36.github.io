@@ -611,7 +611,12 @@
 
     .g2-fallback-host {
       border: 0 !important;
+      border-radius: 0 !important;
       box-shadow: none !important;
+    }
+
+    .g2-fallback-void {
+      border-radius: 0 !important;
     }
 
     .g2-fallback-host.card::before {
@@ -622,13 +627,12 @@
     .card.is-pinned.g2-fallback-host:hover {
       background-clip: border-box;
       background-origin: border-box;
-      background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.84) 0%, rgba(253, 236, 244, 0.78) 50%, rgba(230, 243, 253, 0.80) 100%);
+      background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.84) 0%, rgba(253, 238, 246, 0.78) 50%, rgba(232, 244, 254, 0.80) 100%);
       animation: none;
     }
 
     .search-wrap.g2-fallback-host {
       background: var(--glass-input);
-      border-radius: 22px;
     }
 
     .search-wrap.g2-fallback-host .search-input {
@@ -2524,15 +2528,29 @@
         }
       }
 
+      function getSavedG2Radius(el, cs) {
+        if (el._g2Radius) return el._g2Radius;
+        if (el.classList.contains("search-wrap")) {
+          el._g2Radius = 20;
+          return 20;
+        }
+        const computed = parseFloat(cs.borderTopLeftRadius) || 16;
+        el._g2Radius = computed;
+        return computed;
+      }
+
       function applyG2ToElement(el) {
         if (supportsNativeSquircle || !el) return;
         const isVoidMedia = el.tagName === "IMG" || el.tagName === "INPUT";
+        const csBefore = window.getComputedStyle(el);
+        const cssR = getSavedG2Radius(el, csBefore);
         if (!isVoidMedia && !el.classList.contains("g2-fallback-host")) {
           el.classList.add("g2-fallback-host");
+        } else if (isVoidMedia && !el.classList.contains("g2-fallback-void")) {
+          el.classList.add("g2-fallback-void");
         }
         const rect = el.getBoundingClientRect();
         const cs = window.getComputedStyle(el);
-        const cssR = parseFloat(cs.borderTopLeftRadius) || 16;
         renderG2Geometry(el, rect.width, rect.height, cssR, cs.position === "static");
       }
 
@@ -2547,14 +2565,21 @@
         const selector = ".topbar-inner, .brand-mark, .hero-badge, .stat-chip, .controls, .search-wrap, .filter-pill, .card, .btn-ghost, .btn-primary, .btn-secondary, .empty-state, .back-to-top";
         const targets = Array.from(document.querySelectorAll(selector));
 
-        // Pass 1 (Write): mark hosts before measuring so border=0 is active in 1 single layout pass
+        // Pass 1 (Read): capture intended CSS border-radius BEFORE setting border-radius: 0
+        targets.forEach(function (el) {
+          getSavedG2Radius(el, window.getComputedStyle(el));
+        });
+
+        // Pass 2 (Write): strip circular border, border-radius & box-shadow in 1 pass
         targets.forEach(function (el) {
           if (el.tagName !== "IMG" && el.tagName !== "INPUT") {
             el.classList.add("g2-fallback-host");
+          } else {
+            el.classList.add("g2-fallback-void");
           }
         });
 
-        // Pass 2 (Read): measure all elements in a single batched read pass (zero forced reflow thrash)
+        // Pass 3 (Read): measure all elements in a single batched read pass (zero forced reflow thrash)
         const measurements = targets.map(function (el) {
           const rect = el.getBoundingClientRect();
           const cs = window.getComputedStyle(el);
@@ -2562,12 +2587,12 @@
             el: el,
             w: rect.width,
             h: rect.height,
-            r: parseFloat(cs.borderTopLeftRadius) || 16,
+            r: el._g2Radius || 16,
             isStatic: cs.position === "static"
           };
         });
 
-        // Pass 3 (Write): apply all clip-paths and SVG rims together
+        // Pass 4 (Write): apply all clip-paths and SVG rims together
         measurements.forEach(function (m) {
           renderG2Geometry(m.el, m.w, m.h, m.r, m.isStatic);
         });
@@ -2591,7 +2616,7 @@
                 const w = bbs ? bbs.inlineSize : entry.contentRect.width;
                 const h = bbs ? bbs.blockSize : entry.contentRect.height;
                 const cs = window.getComputedStyle(el);
-                return { el: el, w: w, h: h, r: parseFloat(cs.borderTopLeftRadius) || 16, isStatic: cs.position === "static" };
+                return { el: el, w: w, h: h, r: el._g2Radius || 16, isStatic: cs.position === "static" };
               });
               reads.forEach(function (m) {
                 renderG2Geometry(m.el, m.w, m.h, m.r, m.isStatic);
