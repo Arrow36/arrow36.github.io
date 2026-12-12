@@ -568,7 +568,6 @@
     .topbar-inner,
     .controls,
     .stat-chip,
-    .hero-badge,
     .card,
     .empty-state,
     .back-to-top {
@@ -579,7 +578,6 @@
     /* Unified G2 Continuous Curvature (Apple Squircle / Lamé Superellipse) Across All UI Surfaces */
     .topbar-inner,
     .brand-mark,
-    .hero-badge,
     .stat-chip,
     .controls,
     .search-input,
@@ -601,7 +599,6 @@
     .topbar-inner,
     .controls,
     .stat-chip,
-    .hero-badge,
     .card,
     .empty-state,
     .back-to-top {
@@ -831,18 +828,18 @@
     }
 
     .hero-badge {
-      position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 9px 18px;
-      border-radius: 24px;
-      background: linear-gradient(135deg, rgba(250, 210, 224, 0.46), rgba(165, 209, 243, 0.46), rgba(188, 224, 180, 0.42));
-      box-shadow: var(--glass-shadow);
-      color: var(--text);
-      font-size: 0.85rem;
+      gap: 9px;
+      padding: 0;
+      background: none;
+      border: 0;
+      box-shadow: none;
+      color: var(--text-soft);
+      font-size: 0.88rem;
       font-weight: 600;
-      margin-bottom: 18px;
+      line-height: 1.55;
+      margin-bottom: 14px;
       max-width: 100%;
     }
 
@@ -1299,7 +1296,7 @@
       .topbar-inner { border-radius: 26px; }
       .controls { border-radius: 28px; }
       .card, .empty-state { border-radius: 26px; }
-      .stat-chip, .hero-badge { border-radius: 20px; }
+      .stat-chip { border-radius: 20px; }
       .search-input { border-radius: 18px; }
       .filter-pill, .btn-ghost, .bgm-btn, .btn-primary, .btn-secondary, .back-to-top { border-radius: 15px; }
       .brand-mark, .pin-badge, .cat-badge, .lang-badge, .topic { border-radius: 10px; }
@@ -1408,7 +1405,6 @@
       .topbar-inner,
       .controls,
       .stat-chip,
-      .hero-badge,
       .card,
       .empty-state,
       .back-to-top {
@@ -1481,11 +1477,9 @@
         padding: 22px 0 14px;
       }
       .hero-badge {
-        font-size: 0.79rem;
-        line-height: 1.45;
-        padding: 8px 13px;
-        border-radius: 20px;
-        margin-bottom: 14px;
+        font-size: 0.82rem;
+        line-height: 1.5;
+        margin-bottom: 12px;
       }
       .hero h1 {
         font-size: clamp(1.52rem, 6.4vw, 1.95rem);
@@ -1686,7 +1680,7 @@
       <div class="stats-bar">
         <div class="stat-chip"><strong id="statTotalRepos">26</strong><span class="stat-label">开源项目<span class="stat-en"> / Repositories</span></span></div>
         <div class="stat-chip"><strong id="statLiveApps">8</strong><span class="stat-label">在线应用<span class="stat-en"> / Live Pages</span></span></div>
-        <div class="stat-chip"><strong>100%</strong><span class="stat-label">本地运行<span class="stat-en"> · 隐私优先</span></span></div>
+        <div class="stat-chip"><strong>100%</strong><span class="stat-label">开源免费<span class="stat-en"> · Open Source</span></span></div>
       </div>
     </section>
 
@@ -2562,7 +2556,7 @@
 
       function initG2Fallback() {
         if (supportsNativeSquircle) return;
-        const selector = ".topbar-inner, .brand-mark, .hero-badge, .stat-chip, .controls, .search-wrap, .filter-pill, .card, .btn-ghost, .btn-primary, .btn-secondary, .empty-state, .back-to-top";
+        const selector = ".topbar-inner, .brand-mark, .stat-chip, .controls, .search-wrap, .filter-pill, .card, .btn-ghost, .btn-primary, .btn-secondary, .empty-state, .back-to-top";
         const targets = Array.from(document.querySelectorAll(selector));
 
         // Pass 1 (Read): capture intended CSS border-radius BEFORE setting border-radius: 0
