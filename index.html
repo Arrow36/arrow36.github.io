@@ -520,7 +520,7 @@
       overflow-x: hidden;
     }
 
-    /* Ambient Flower-Petal Mesh Canvas (Zero-Blur Pre-Feathered Gradients for 120Hz Smoothness) */
+    /* Ambient Flower-Petal Mesh Canvas (Zero-Animation Static Mesh -> 0% Idle GPU Repaint Behind Backdrop-Filter) */
     .ambient-canvas {
       position: fixed;
       inset: 0;
@@ -529,88 +529,14 @@
       overflow: hidden;
       contain: strict;
       background:
-        radial-gradient(circle at 48% 42%, var(--petal-gold) 0%, transparent 44%),
-        radial-gradient(ellipse 68% 64% at 14% 26%, var(--petal-pink) 0%, var(--petal-pink-deep) 28%, transparent 68%),
-        radial-gradient(ellipse 66% 64% at 86% 24%, var(--petal-blue) 0%, var(--petal-blue-deep) 30%, transparent 68%),
-        radial-gradient(ellipse 72% 60% at 54% 92%, var(--petal-green) 0%, var(--petal-green-deep) 28%, transparent 68%);
+        radial-gradient(circle at 48% 42%, var(--petal-gold) 0%, transparent 45%),
+        radial-gradient(ellipse 68% 64% at 14% 24%, var(--petal-pink) 0%, var(--petal-pink-deep) 30%, transparent 68%),
+        radial-gradient(ellipse 66% 64% at 86% 24%, var(--petal-blue) 0%, var(--petal-blue-deep) 32%, transparent 68%),
+        radial-gradient(ellipse 74% 62% at 54% 92%, var(--petal-green) 0%, var(--petal-green-deep) 30%, transparent 68%);
     }
 
-    .ambient-blob {
-      position: absolute;
-      border-radius: 50%;
-      opacity: 0.56;
-      will-change: transform;
-    }
-
-    body.tab-hidden .ambient-blob,
-    body.tab-hidden .card.is-pinned,
     body.tab-hidden .bgm-btn.is-playing .eq-bars i {
       animation-play-state: paused !important;
-    }
-
-    .blob-pink {
-      width: 54vw;
-      height: 54vw;
-      max-width: 720px;
-      max-height: 720px;
-      top: -10%;
-      left: -12%;
-      background: radial-gradient(circle at 35% 40%, var(--petal-pink), var(--petal-pink-deep) 55%, transparent 78%);
-      animation: petalFloatA 22s ease-in-out infinite alternate;
-    }
-
-    .blob-blue {
-      width: 52vw;
-      height: 52vw;
-      max-width: 700px;
-      max-height: 700px;
-      top: -8%;
-      right: -10%;
-      background: radial-gradient(circle at 60% 35%, var(--petal-blue), var(--petal-blue-deep) 55%, transparent 78%);
-      animation: petalFloatB 26s ease-in-out infinite alternate;
-    }
-
-    .blob-green {
-      width: 58vw;
-      height: 46vw;
-      max-width: 760px;
-      max-height: 620px;
-      bottom: -16%;
-      left: 24%;
-      background: radial-gradient(circle at 50% 60%, var(--petal-green), var(--petal-green-deep) 52%, transparent 78%);
-      animation: petalFloatC 24s ease-in-out infinite alternate;
-    }
-
-    .blob-gold {
-      width: 30vw;
-      height: 30vw;
-      max-width: 420px;
-      max-height: 420px;
-      top: 30%;
-      left: 36%;
-      background: radial-gradient(circle, var(--petal-gold) 0%, transparent 72%);
-      opacity: 0.65;
-      animation: petalFloatD 18s ease-in-out infinite alternate;
-    }
-
-    @keyframes petalFloatA {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(4vw, 3vh, 0) scale(1.06); }
-    }
-
-    @keyframes petalFloatB {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(-4vw, 4vh, 0) scale(1.05); }
-    }
-
-    @keyframes petalFloatC {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(3vw, -4vh, 0) scale(1.07); }
-    }
-
-    @keyframes petalFloatD {
-      0% { transform: translate3d(0, 0, 0) scale(0.96); }
-      100% { transform: translate3d(-2vw, 2vh, 0) scale(1.08); }
     }
 
     a {
@@ -671,7 +597,7 @@
       corner-shape: squircle;
     }
 
-    /* Native G2-Conforming Specular Glass Rim (Zero Separation from Squircle Corners) */
+    /* Native G2-Conforming Cohesive Specular Glass Rim */
     .topbar-inner,
     .controls,
     .stat-chip,
@@ -679,7 +605,7 @@
     .card,
     .empty-state,
     .back-to-top {
-      border: 1.5px solid rgba(255, 255, 255, 0.84);
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
       background-clip: padding-box;
     }
 
@@ -735,22 +661,6 @@
 
     .bgm-mobile-icon {
       display: none;
-    }
-
-    /* Apple iOS 26 Progressive Top-Edge Scrim (Softly Dissolves Scrolled Text Under Status Bar) */
-    .top-scrim {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: calc(76px + env(safe-area-inset-top));
-      z-index: 35;
-      pointer-events: none;
-      background: linear-gradient(180deg, rgba(244, 248, 252, 0.88) 0%, rgba(244, 248, 252, 0.56) 58%, rgba(244, 248, 252, 0) 100%);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 48%, transparent 100%);
-      mask-image: linear-gradient(180deg, #000 0%, #000 48%, transparent 100%);
     }
 
     /* Floating G2 Squircle Navigation Bar (iOS 26 / macOS 26 Style) */
@@ -1113,18 +1023,6 @@
       margin-bottom: 48px;
     }
 
-    @property --pin-angle {
-      syntax: "<angle>";
-      initial-value: 0deg;
-      inherits: false;
-    }
-
-    @keyframes pinBorderFlow {
-      to {
-        --pin-angle: 360deg;
-      }
-    }
-
     .card {
       position: relative;
       overflow: hidden;
@@ -1259,43 +1157,26 @@
       color: #1f64a6;
     }
 
-    /* Iridescent Flowing-Light Outer Border for GitHub Pinned Cards (Conforms 100% to G2 Squircle) */
+    /* Cohesive Iridescent Outer Border for GitHub Pinned Cards (Zero Continuous Repaint -> 0% Idle GPU) */
     .card.is-pinned {
       border: 2px solid transparent;
       background-clip: padding-box, border-box;
       background-origin: padding-box, border-box;
       background-image:
-        linear-gradient(135deg, rgba(255, 255, 255, 0.84) 0%, rgba(253, 236, 244, 0.78) 50%, rgba(230, 243, 253, 0.80) 100%),
-        conic-gradient(
-          from var(--pin-angle),
-          #ff6fa5 0deg,
-          #ffbe6b 65deg,
-          #6ee7a8 135deg,
-          #56c2ff 205deg,
-          #a78bfa 280deg,
-          #ff6fa5 360deg
-        );
+        linear-gradient(135deg, rgba(255, 255, 255, 0.84) 0%, rgba(253, 238, 246, 0.78) 50%, rgba(232, 244, 254, 0.80) 100%),
+        linear-gradient(135deg, #ff7eb3 0%, #ffc875 26%, #7ae5a8 52%, #62c5ff 78%, #b392f0 100%);
       box-shadow:
         inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.96),
-        0 18px 38px -14px rgba(217, 91, 136, 0.24),
-        0 8px 20px -6px rgba(82, 158, 224, 0.22);
-      animation: pinBorderFlow 7s linear infinite;
+        0 18px 38px -14px rgba(217, 91, 136, 0.22),
+        0 8px 20px -6px rgba(82, 158, 224, 0.20);
     }
 
     .card.is-pinned:hover {
       background-clip: padding-box, border-box;
       background-origin: padding-box, border-box;
       background-image:
-        linear-gradient(135deg, rgba(255, 255, 255, 0.90) 0%, rgba(254, 240, 246, 0.84) 50%, rgba(234, 246, 255, 0.86) 100%),
-        conic-gradient(
-          from var(--pin-angle),
-          #ff6fa5 0deg,
-          #ffbe6b 65deg,
-          #6ee7a8 135deg,
-          #56c2ff 205deg,
-          #a78bfa 280deg,
-          #ff6fa5 360deg
-        );
+        linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(254, 242, 248, 0.86) 50%, rgba(236, 247, 255, 0.88) 100%),
+        linear-gradient(135deg, #ff6fa5 0%, #ffb85c 26%, #5ee098 52%, #47b8ff 78%, #a37ef0 100%);
       box-shadow:
         inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.98),
         0 24px 48px -14px rgba(217, 91, 136, 0.30),
@@ -1497,20 +1378,12 @@
         background-clip: padding-box, border-box;
         background-origin: padding-box, border-box;
         background-image:
-          linear-gradient(135deg, rgba(255, 255, 255, 0.84) 0%, rgba(253, 236, 244, 0.78) 50%, rgba(230, 243, 253, 0.80) 100%),
-          conic-gradient(
-            from var(--pin-angle),
-            #ff6fa5 0deg,
-            #ffbe6b 65deg,
-            #6ee7a8 135deg,
-            #56c2ff 205deg,
-            #a78bfa 280deg,
-            #ff6fa5 360deg
-          );
+          linear-gradient(135deg, rgba(255, 255, 255, 0.84) 0%, rgba(253, 238, 246, 0.78) 50%, rgba(232, 244, 254, 0.80) 100%),
+          linear-gradient(135deg, #ff7eb3 0%, #ffc875 26%, #7ae5a8 52%, #62c5ff 78%, #b392f0 100%);
         box-shadow:
           inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.96),
-          0 18px 38px -14px rgba(217, 91, 136, 0.24),
-          0 8px 20px -6px rgba(82, 158, 224, 0.22);
+          0 18px 38px -14px rgba(217, 91, 136, 0.22),
+          0 8px 20px -6px rgba(82, 158, 224, 0.20);
       }
       .card:hover::before {
         opacity: 0.52;
@@ -1526,11 +1399,6 @@
     @media (max-width: 640px) {
       .container {
         padding: 0 max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));
-      }
-      /* Static pre-rendered flower-petal mesh on mobile -> zero idle GPU wakeups */
-      .ambient-blob {
-        display: none;
-        animation: none;
       }
       /* Lighter 16px backdrop blur on mobile cuts GPU shader cost by ~67% */
       .topbar-inner,
@@ -1549,12 +1417,9 @@
       }
       .topbar-inner {
         height: 52px;
-        padding: 0 8px 0 12px;
+        padding: 0 7px 0 11px;
         gap: 10px;
         border-radius: 26px;
-        background: linear-gradient(135deg, rgba(255, 255, 255, 0.86) 0%, rgba(244, 248, 252, 0.74) 52%, rgba(255, 255, 255, 0.82) 100%);
-        backdrop-filter: blur(22px) saturate(185%) brightness(1.03);
-        -webkit-backdrop-filter: blur(22px) saturate(185%) brightness(1.03);
       }
       .brand {
         gap: 9px;
@@ -1572,7 +1437,7 @@
         display: none;
       }
       .topbar-actions {
-        gap: 8px;
+        gap: 7px;
       }
       .topbar-actions .btn-ghost,
       .topbar-actions .bgm-btn {
@@ -1582,8 +1447,7 @@
         padding: 0;
         gap: 0;
         justify-content: center;
-        border-radius: 14px;
-        background: rgba(255, 255, 255, 0.74);
+        border-radius: 19px;
       }
       .topbar-icon {
         width: 19px;
@@ -1784,13 +1648,7 @@
   </style>
 </head>
 <body>
-  <div class="ambient-canvas" aria-hidden="true">
-    <div class="ambient-blob blob-pink"></div>
-    <div class="ambient-blob blob-blue"></div>
-    <div class="ambient-blob blob-green"></div>
-    <div class="ambient-blob blob-gold"></div>
-  </div>
-  <div class="top-scrim" aria-hidden="true"></div>
+  <div class="ambient-canvas" aria-hidden="true"></div>
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="/">
@@ -2604,8 +2462,8 @@
 
         if (!isVoidMedia) {
           if (isStaticPos) el.style.position = "relative";
-          const strokeW = isPinnedCard ? 2.4 : 1.35;
-          const rimD = buildG2SquirclePath(width, height, r, strokeW * 0.5);
+          const strokeW = isPinnedCard ? 2.2 : 1.5;
+          const rimD = buildG2SquirclePath(width, height, r, strokeW * 0.6);
           let svg = el.querySelector(":scope > .g2-rim-svg");
           if (svg && svg.getAttribute("data-rim-mode") !== modeKey) {
             svg.remove();
@@ -2628,23 +2486,22 @@
             grad.setAttribute("y2", "100%");
             const stops = isPinnedCard
               ? [
-                  ["0%", "#ff6fa5"],
-                  ["25%", "#ffbe6b"],
-                  ["50%", "#6ee7a8"],
-                  ["75%", "#56c2ff"],
-                  ["100%", "#a78bfa"]
+                  ["0%", "#ff7eb3"],
+                  ["26%", "#ffc875"],
+                  ["52%", "#7ae5a8"],
+                  ["78%", "#62c5ff"],
+                  ["100%", "#b392f0"]
                 ]
               : isPrimaryBtn
                 ? [
-                    ["0%", "rgba(255,255,255,0.85)"],
-                    ["50%", "rgba(255,255,255,0.45)"],
-                    ["100%", "rgba(255,255,255,0.75)"]
+                    ["0%", "rgba(255,255,255,0.88)"],
+                    ["50%", "rgba(255,255,255,0.72)"],
+                    ["100%", "rgba(255,255,255,0.84)"]
                   ]
                 : [
-                    ["0%", "rgba(255,255,255,0.96)"],
-                    ["35%", "rgba(255,255,255,0.48)"],
-                    ["68%", "rgba(165,209,243,0.58)"],
-                    ["100%", "rgba(255,255,255,0.94)"]
+                    ["0%", "rgba(255,255,255,0.94)"],
+                    ["50%", "rgba(255,255,255,0.80)"],
+                    ["100%", "rgba(255,255,255,0.92)"]
                   ];
             stops.forEach(function (stopCfg) {
               const st = document.createElementNS(ns, "stop");
@@ -2652,16 +2509,6 @@
               st.setAttribute("stop-color", stopCfg[1]);
               grad.appendChild(st);
             });
-            if (isPinnedCard) {
-              const anim = document.createElementNS(ns, "animateTransform");
-              anim.setAttribute("attributeName", "gradientTransform");
-              anim.setAttribute("type", "rotate");
-              anim.setAttribute("from", "0 0.5 0.5");
-              anim.setAttribute("to", "360 0.5 0.5");
-              anim.setAttribute("dur", "7s");
-              anim.setAttribute("repeatCount", "indefinite");
-              grad.appendChild(anim);
-            }
             defs.appendChild(grad);
             svg.appendChild(defs);
             const path = document.createElementNS(ns, "path");
