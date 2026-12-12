@@ -737,6 +737,22 @@
       display: none;
     }
 
+    /* Apple iOS 26 Progressive Top-Edge Scrim (Softly Dissolves Scrolled Text Under Status Bar) */
+    .top-scrim {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: calc(76px + env(safe-area-inset-top));
+      z-index: 35;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(244, 248, 252, 0.88) 0%, rgba(244, 248, 252, 0.56) 58%, rgba(244, 248, 252, 0) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 48%, transparent 100%);
+      mask-image: linear-gradient(180deg, #000 0%, #000 48%, transparent 100%);
+    }
+
     /* Floating G2 Squircle Navigation Bar (iOS 26 / macOS 26 Style) */
     .topbar {
       position: sticky;
@@ -1536,6 +1552,9 @@
         padding: 0 8px 0 12px;
         gap: 10px;
         border-radius: 26px;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.86) 0%, rgba(244, 248, 252, 0.74) 52%, rgba(255, 255, 255, 0.82) 100%);
+        backdrop-filter: blur(22px) saturate(185%) brightness(1.03);
+        -webkit-backdrop-filter: blur(22px) saturate(185%) brightness(1.03);
       }
       .brand {
         gap: 9px;
@@ -1564,6 +1583,7 @@
         gap: 0;
         justify-content: center;
         border-radius: 14px;
+        background: rgba(255, 255, 255, 0.74);
       }
       .topbar-icon {
         width: 19px;
@@ -1655,7 +1675,7 @@
         font-size: 0.8rem;
         padding-left: 4px;
       }
-      /* Single-row horizontal snap-scrolling pill rail saves vertical viewport space */
+      /* Single-row horizontal snap-scrolling pill rail with soft right fade */
       .filter-pills {
         flex-wrap: nowrap;
         overflow-x: auto;
@@ -1663,8 +1683,10 @@
         scroll-snap-type: x proximity;
         scrollbar-width: none;
         gap: 7px;
-        padding: 2px 2px 4px;
+        padding: 2px 26px 4px 2px;
         margin: 0 -2px;
+        -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
+        mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
       }
       .filter-pills::-webkit-scrollbar {
         display: none;
@@ -1768,6 +1790,7 @@
     <div class="ambient-blob blob-green"></div>
     <div class="ambient-blob blob-gold"></div>
   </div>
+  <div class="top-scrim" aria-hidden="true"></div>
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="/">
@@ -2484,6 +2507,17 @@
       }
 
       const searchInput = document.getElementById("searchInput");
+      function syncSearchPlaceholder() {
+        if (!searchInput) return;
+        const compact = Boolean(mobileMq && mobileMq.matches);
+        searchInput.placeholder = compact
+          ? "搜索项目、关键词或技术栈..."
+          : "按 / 快速搜索项目名称、关键词或技术栈（如 WebGPU、Canon、Live Photo、fnOS、ESP32）...";
+      }
+      syncSearchPlaceholder();
+      if (mobileMq && typeof mobileMq.addEventListener === "function") {
+        mobileMq.addEventListener("change", syncSearchPlaceholder);
+      }
       const filterPills = Array.from(document.querySelectorAll(".filter-pill"));
       const projectGrid = document.getElementById("projectGrid");
       const cards = Array.from(document.querySelectorAll("#projectGrid .card"));
