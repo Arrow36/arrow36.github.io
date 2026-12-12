@@ -670,7 +670,7 @@
       display: none;
     }
 
-    /* Progressive Top Edge Blur + Gradual Transparency Fade Behind Floating Topbar */
+    /* Progressive Top Edge Blur Behind Floating Topbar (Always Active) */
     .top-edge-blur {
       position: fixed;
       top: 0;
@@ -679,12 +679,6 @@
       height: calc(116px + env(safe-area-inset-top, 0px));
       z-index: 35;
       pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.28s ease;
-    }
-
-    body.is-scrolled .top-edge-blur {
-      opacity: 1;
     }
 
     .top-edge-blur span {
@@ -710,7 +704,6 @@
 
     .top-edge-blur .teb-3 {
       bottom: 44%;
-      background: linear-gradient(125deg, rgba(251, 224, 236, 0.72) 0%, rgba(229, 241, 252, 0.72) 55%, rgba(228, 244, 226, 0.64) 100%);
       backdrop-filter: blur(18px) saturate(135%);
       -webkit-backdrop-filter: blur(18px) saturate(135%);
       -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.85) 38%, transparent 100%);
@@ -785,23 +778,23 @@
 
     @keyframes brandIconSpin {
       0% {
-        transform: scale(1) rotate(0deg);
+        transform: perspective(420px) scale(1) rotateY(0deg);
         box-shadow: 0 4px 12px -2px rgba(59, 136, 200, 0.35);
       }
       18% {
-        transform: scale(1.42) rotate(120deg);
+        transform: perspective(420px) scale(1.42) rotateY(140deg);
         box-shadow: 0 12px 28px -2px rgba(217, 91, 136, 0.45), 0 0 20px rgba(82, 158, 224, 0.38);
       }
       58% {
-        transform: scale(1.36) rotate(820deg);
+        transform: perspective(420px) scale(1.36) rotateY(840deg);
         box-shadow: 0 12px 26px -2px rgba(82, 158, 224, 0.45), 0 0 18px rgba(151, 201, 145, 0.38);
       }
       86% {
-        transform: scale(0.95) rotate(1092deg);
+        transform: perspective(420px) scale(0.95) rotateY(1096deg);
         box-shadow: 0 4px 12px -2px rgba(59, 136, 200, 0.35);
       }
       100% {
-        transform: scale(1) rotate(1080deg);
+        transform: perspective(420px) scale(1) rotateY(1080deg);
         box-shadow: 0 4px 12px -2px rgba(59, 136, 200, 0.35);
       }
     }
@@ -922,7 +915,7 @@
       display: flex;
       align-items: flex-start;
       gap: 9px;
-      padding: 0 0 0 2px;
+      padding: 0 0 0 clamp(4px, 0.9vw, 11px);
       background: none;
       border: 0;
       box-shadow: none;
@@ -1028,44 +1021,30 @@
     .filter-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .quick-tags-row {
-      display: flex;
-      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      padding-top: 10px;
-      border-top: 1px solid var(--divider);
+      flex: 1 1 0;
     }
 
-    .quick-tags-label {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      white-space: nowrap;
-      margin-right: 2px;
-    }
-
-    .quick-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      flex: 1 1 auto;
+    .filter-divider {
+      width: 1px;
+      height: 20px;
+      background: var(--divider);
+      margin: 0 2px;
+      flex-shrink: 0;
     }
 
     .tag-chip {
-      padding: 6px 13px;
-      border-radius: 15px;
+      padding: 7px 14px;
+      border-radius: 17px;
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.56);
+      background: rgba(255, 255, 255, 0.52);
       color: var(--text-soft);
-      font-size: 0.8rem;
+      font-size: 0.83rem;
       font-weight: 600;
       cursor: pointer;
       box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.78), 0 3px 8px -4px rgba(58, 98, 135, 0.14);
-      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .tag-chip:hover {
@@ -1076,12 +1055,13 @@
     }
 
     .tag-chip.active {
-      background: linear-gradient(135deg, rgba(82, 158, 224, 0.90) 0%, rgba(112, 178, 132, 0.88) 100%);
-      border-color: rgba(255, 255, 255, 0.72);
+      background: var(--pill-active-bg);
+      border-color: rgba(255, 255, 255, 0.68);
       color: #ffffff;
       box-shadow:
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.82),
-        0 8px 18px -6px rgba(82, 158, 224, 0.50);
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.85),
+        inset 0 -1px 2px rgba(42, 75, 110, 0.18),
+        0 10px 22px -8px rgba(82, 158, 224, 0.55);
     }
 
     .filter-pill {
@@ -1472,15 +1452,31 @@
       transform: scale(0.94);
     }
 
-    /* Footer */
+    /* Footer — Top border & upper area smoothly fade into transparent */
     footer {
-      border-top: 1px solid var(--border);
-      background: var(--glass-topbar);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      padding: 28px 0 calc(40px + env(safe-area-inset-bottom));
+      position: relative;
+      border-top: 0;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.34) 44%, rgba(255, 255, 255, 0.62) 100%);
+      padding: 44px 0 calc(40px + env(safe-area-inset-bottom));
       color: var(--text-muted);
       font-size: 0.86rem;
+    }
+
+    footer::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      backdrop-filter: blur(20px) saturate(165%);
+      -webkit-backdrop-filter: blur(20px) saturate(165%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 42%, #000 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 42%, #000 100%);
+    }
+
+    footer > .container {
+      position: relative;
+      z-index: 1;
     }
 
     .footer-inner {
@@ -1681,9 +1677,8 @@
         font-size: 0.78rem;
         padding-left: 2px;
       }
-      /* Single-row horizontal snap-scrolling pill & tag rails with soft right fade */
-      .filter-pills,
-      .quick-tags {
+      /* Single-row horizontal snap-scrolling unified filter rail with soft right fade */
+      .filter-pills {
         flex-wrap: nowrap;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
@@ -1696,29 +1691,19 @@
         -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
         mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
       }
-      .filter-pills::-webkit-scrollbar,
-      .quick-tags::-webkit-scrollbar {
+      .filter-pills::-webkit-scrollbar {
         display: none;
       }
-      .filter-pill {
-        flex: 0 0 auto;
-        scroll-snap-align: start;
-        min-height: 38px;
-        padding: 7px 14px;
-        font-size: 0.82rem;
-      }
-      .quick-tags-row {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 6px;
-        padding-top: 8px;
-      }
+      .filter-pill,
       .tag-chip {
         flex: 0 0 auto;
         scroll-snap-align: start;
-        min-height: 34px;
-        padding: 6px 12px;
-        font-size: 0.79rem;
+        min-height: 36px;
+        padding: 7px 13px;
+        font-size: 0.81rem;
+      }
+      .filter-divider {
+        height: 18px;
       }
       .section-header {
         margin: 4px 0 12px;
@@ -1851,29 +1836,21 @@
 
     <section class="controls" aria-label="Project Filters and Quick Tags">
       <div class="controls-top">
-        <div class="filter-pills" role="tablist" aria-label="Category filters">
+        <div class="filter-pills" id="quickTags" role="tablist" aria-label="Unified category and tag filters">
           <button type="button" class="filter-pill active" role="tab" aria-selected="true" data-filter="all">全部 (26)</button>
           <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="pinned" id="pinnedFilterPill">📌 置顶精选 (6)</button>
           <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="web">🌐 在线 Web 工具 (8)</button>
           <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="media">🎬 影像与桌面工具 (7)</button>
           <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="hardware">🔧 硬件与 Linux 移植 (8)</button>
           <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="nlp">📚 语言与 AI 技能 (3)</button>
-        </div>
-        <div class="result-count" id="resultCount">显示 26 / 26 个项目</div>
-      </div>
-      <div class="quick-tags-row" aria-label="Quick tag filters">
-        <span class="quick-tags-label">快捷标签</span>
-        <div class="quick-tags" id="quickTags">
           <button type="button" class="tag-chip" aria-pressed="false" data-tag="webgpu|webassembly|wasm">WebGPU / WASM</button>
-          <button type="button" class="tag-chip" aria-pressed="false" data-tag="canon|cr3|film|live photo|exif|screenshot|image">影像 / RAW</button>
-          <button type="button" class="tag-chip" aria-pressed="false" data-tag="canvas|audio|vinyl|spectrum">音频 / Canvas</button>
-          <button type="button" class="tag-chip" aria-pressed="false" data-tag="bluetooth|ble">蓝牙 / BLE</button>
+          <button type="button" class="tag-chip" aria-pressed="false" data-tag="canon|cr3|film|live photo|exif|screenshot">影像 / RAW</button>
+          <button type="button" class="tag-chip" aria-pressed="false" data-tag="bluetooth|ble|audio|vinyl">蓝牙 / 音频</button>
           <button type="button" class="tag-chip" aria-pressed="false" data-tag="fnos|armbian|linux|ubuntu">飞牛 fnOS / Linux</button>
           <button type="button" class="tag-chip" aria-pressed="false" data-tag="esp32|kindle|e-ink|amlogic|folotoy">ESP32 / 硬件</button>
           <button type="button" class="tag-chip" aria-pressed="false" data-tag="windows|wpf|powershell|c#">Windows 桌面</button>
-          <button type="button" class="tag-chip" aria-pressed="false" data-tag="hangul|hanja|korean|agent-skill|codex">韩语 / AI 技能</button>
-          <button type="button" class="tag-chip" aria-pressed="false" data-tag="qr-code|cash|solar-terms|emotion|offline|local-first">离线小工具</button>
         </div>
+        <div class="result-count" id="resultCount">显示 26 / 26 个项目</div>
       </div>
     </section>
 
@@ -3104,37 +3081,36 @@
 
       function setActiveFilter(filterKey, syncUrl) {
         currentFilter = filterKey || "all";
+        currentTag = "";
         filterPills.forEach(function (p) {
           const active = (p.getAttribute("data-filter") || "all") === currentFilter;
           p.classList.toggle("active", active);
           p.setAttribute("aria-selected", active ? "true" : "false");
           applyG2ToElement(p);
         });
+        tagChips.forEach(function (chip) {
+          chip.classList.remove("active");
+          chip.setAttribute("aria-pressed", "false");
+          applyG2ToElement(chip);
+        });
         applyFilters(syncUrl);
       }
 
       function setActiveTag(tagSpec, syncUrl) {
         const nextTag = tagSpec || "";
-        currentTag = nextTag;
-        if (nextTag && currentFilter !== "all") {
-          const hasMatchInCat = cards.some(function (card) {
-            const cat = card.getAttribute("data-category");
-            const isPinned = card.getAttribute("data-pinned") === "true";
-            const matchesCat = currentFilter === "pinned" ? isPinned : cat === currentFilter;
-            return matchesCat && cardMatchesTag(card, nextTag);
-          });
-          if (!hasMatchInCat) {
-            currentFilter = "all";
-            filterPills.forEach(function (p) {
-              const active = (p.getAttribute("data-filter") || "all") === "all";
-              p.classList.toggle("active", active);
-              p.setAttribute("aria-selected", active ? "true" : "false");
-              applyG2ToElement(p);
-            });
-          }
+        if (!nextTag) {
+          setActiveFilter("all", syncUrl);
+          return;
         }
+        currentTag = nextTag;
+        currentFilter = "all";
+        filterPills.forEach(function (p) {
+          p.classList.remove("active");
+          p.setAttribute("aria-selected", "false");
+          applyG2ToElement(p);
+        });
         tagChips.forEach(function (chip) {
-          const active = Boolean(currentTag) && chip.getAttribute("data-tag") === currentTag;
+          const active = chip.getAttribute("data-tag") === currentTag;
           chip.classList.toggle("active", active);
           chip.setAttribute("aria-pressed", active ? "true" : "false");
           applyG2ToElement(chip);
