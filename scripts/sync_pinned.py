@@ -546,15 +546,6 @@ def update_index_html(
 
         is_pinned = repo_name in pinned_rank
         body = item["inner_html"]
-        if is_pinned:
-            body, count = re.subn(
-                r'(<div class="badge-row">)(\n[ \t]*)',
-                r"\1\2" + PIN_BADGE_HTML + r"\2",
-                body,
-                count=1,
-            )
-            if count != 1:
-                raise RuntimeError(f'Missing <div class="badge-row"> in card {repo_name}')
 
         card_class = "card is-pinned" if is_pinned else "card"
         pinned_attr = ' data-pinned="true"' if is_pinned else ""
