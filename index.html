@@ -586,8 +586,8 @@
     .brand-mark,
     .stat-chip,
     .controls,
-    .search-input,
     .filter-pill,
+    .tag-chip,
     .card,
     .btn-ghost,
     .bgm-btn,
@@ -670,11 +670,58 @@
       display: none;
     }
 
+    /* Progressive Top Edge Blur + Gradual Transparency Fade Behind Floating Topbar */
+    .top-edge-blur {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: calc(116px + env(safe-area-inset-top, 0px));
+      z-index: 35;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+
+    body.is-scrolled .top-edge-blur {
+      opacity: 1;
+    }
+
+    .top-edge-blur span {
+      position: absolute;
+      inset: 0;
+      display: block;
+    }
+
+    .top-edge-blur .teb-1 {
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 52%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 52%, transparent 100%);
+    }
+
+    .top-edge-blur .teb-2 {
+      bottom: 24%;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 44%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, #000 44%, transparent 100%);
+    }
+
+    .top-edge-blur .teb-3 {
+      bottom: 44%;
+      background: linear-gradient(125deg, rgba(251, 224, 236, 0.72) 0%, rgba(229, 241, 252, 0.72) 55%, rgba(228, 244, 226, 0.64) 100%);
+      backdrop-filter: blur(18px) saturate(135%);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.85) 38%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.85) 38%, transparent 100%);
+    }
+
     /* Floating G2 Squircle Navigation Bar (iOS 26 / macOS 26 Style) */
     .topbar {
       position: sticky;
       top: 14px;
-      z-index: 40;
+      z-index: 45;
       padding: 0 20px;
       pointer-events: none;
     }
@@ -693,6 +740,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      overflow: visible;
     }
 
     .brand {
@@ -712,13 +760,50 @@
     }
 
     .brand-mark {
+      position: relative;
       width: 32px;
       height: 32px;
       border-radius: 13px;
       object-fit: cover;
       display: block;
       flex-shrink: 0;
+      cursor: pointer;
+      transform-origin: center center;
       box-shadow: 0 4px 12px -2px rgba(59, 136, 200, 0.35);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    }
+
+    .brand-mark:hover {
+      transform: scale(1.07);
+    }
+
+    .brand-mark.is-spinning {
+      z-index: 6;
+      will-change: transform;
+      animation: brandIconSpin 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes brandIconSpin {
+      0% {
+        transform: scale(1) rotate(0deg);
+        box-shadow: 0 4px 12px -2px rgba(59, 136, 200, 0.35);
+      }
+      18% {
+        transform: scale(1.42) rotate(120deg);
+        box-shadow: 0 12px 28px -2px rgba(217, 91, 136, 0.45), 0 0 20px rgba(82, 158, 224, 0.38);
+      }
+      58% {
+        transform: scale(1.36) rotate(820deg);
+        box-shadow: 0 12px 26px -2px rgba(82, 158, 224, 0.45), 0 0 18px rgba(151, 201, 145, 0.38);
+      }
+      86% {
+        transform: scale(0.95) rotate(1092deg);
+        box-shadow: 0 4px 12px -2px rgba(59, 136, 200, 0.35);
+      }
+      100% {
+        transform: scale(1) rotate(1080deg);
+        box-shadow: 0 4px 12px -2px rgba(59, 136, 200, 0.35);
+      }
     }
 
     .topbar-actions {
@@ -834,10 +919,10 @@
     }
 
     .hero-badge {
-      display: inline-flex;
-      align-items: center;
+      display: flex;
+      align-items: flex-start;
       gap: 9px;
-      padding: 0;
+      padding: 0 0 0 2px;
       background: none;
       border: 0;
       box-shadow: none;
@@ -853,8 +938,9 @@
     }
 
     .badge-pearl {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
+      margin-top: 0.45em;
       border-radius: 50%;
       flex-shrink: 0;
       background: linear-gradient(135deg, #f5b2c8, #7eb8e8, #97c991);
@@ -915,61 +1001,25 @@
       position: relative;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       margin-bottom: 28px;
-      padding: 18px;
-      border-radius: 36px;
+      padding: 16px 18px;
+      border-radius: 34px;
       background: var(--glass-surface);
       box-shadow: var(--glass-shadow);
     }
 
-    .search-row {
+    .controls-top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
       justify-content: space-between;
-    }
-
-    .search-wrap {
-      position: relative;
-      flex: 1 1 300px;
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 16px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-      pointer-events: none;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 11px 18px 11px 44px;
-      border-radius: 22px;
-      border: 1px solid var(--border);
-      background: var(--glass-input);
-      color: var(--text);
-      font-size: 0.94rem;
-      outline: none;
-      box-shadow: inset 0 2px 6px rgba(58, 98, 135, 0.08), inset 0 -1px 0 rgba(255, 255, 255, 0.65);
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .search-input::placeholder {
-      color: var(--text-muted);
-    }
-
-    .search-input:focus {
-      border-color: var(--accent);
-      box-shadow: inset 0 2px 6px rgba(58, 98, 135, 0.06), 0 0 0 3px rgba(126, 184, 232, 0.28);
+      gap: 10px 14px;
     }
 
     .result-count {
-      font-size: 0.86rem;
-      font-weight: 500;
+      font-size: 0.85rem;
+      font-weight: 600;
       color: var(--text-muted);
       white-space: nowrap;
       padding-right: 4px;
@@ -979,6 +1029,59 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+    }
+
+    .quick-tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--divider);
+    }
+
+    .quick-tags-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      margin-right: 2px;
+    }
+
+    .quick-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      flex: 1 1 auto;
+    }
+
+    .tag-chip {
+      padding: 6px 13px;
+      border-radius: 15px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.56);
+      color: var(--text-soft);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.78), 0 3px 8px -4px rgba(58, 98, 135, 0.14);
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tag-chip:hover {
+      border-color: var(--border-hover);
+      background: rgba(255, 255, 255, 0.82);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+
+    .tag-chip.active {
+      background: linear-gradient(135deg, rgba(82, 158, 224, 0.90) 0%, rgba(112, 178, 132, 0.88) 100%);
+      border-color: rgba(255, 255, 255, 0.72);
+      color: #ffffff;
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.82),
+        0 8px 18px -6px rgba(82, 158, 224, 0.50);
     }
 
     .filter-pill {
@@ -1120,6 +1223,18 @@
       display: none;
     }
 
+    .card > div:first-child {
+      display: contents;
+    }
+
+    .card-top,
+    .card-desc,
+    .topics,
+    .card-actions {
+      position: relative;
+      z-index: 1;
+    }
+
     .card-top {
       display: flex;
       align-items: flex-start;
@@ -1201,7 +1316,7 @@
     }
 
     .card-desc {
-      margin: 0;
+      margin: auto 0 0;
       font-size: 0.9rem;
       color: var(--text-muted);
       display: -webkit-box;
@@ -1217,6 +1332,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
+      margin: 0 0 auto;
     }
 
     .topic {
@@ -1234,7 +1350,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: auto;
+      margin-top: 0;
       padding-top: 12px;
       border-top: 1px solid var(--divider);
     }
@@ -1316,8 +1432,7 @@
       .controls { border-radius: 28px; }
       .card, .empty-state { border-radius: 26px; }
       .stat-chip { border-radius: 20px; }
-      .search-input { border-radius: 18px; }
-      .filter-pill, .btn-ghost, .bgm-btn, .btn-primary, .btn-secondary, .back-to-top { border-radius: 15px; }
+      .filter-pill, .tag-chip, .btn-ghost, .bgm-btn, .btn-primary, .btn-secondary, .back-to-top { border-radius: 15px; }
       .brand-mark, .pin-badge, .cat-badge, .lang-badge, .topic { border-radius: 10px; }
     }
 
@@ -1410,6 +1525,8 @@
       }
       .btn-ghost:hover,
       .filter-pill:hover,
+      .tag-chip:hover,
+      .brand-mark:hover,
       .btn-primary:hover,
       .btn-secondary:hover {
         transform: none;
@@ -1429,6 +1546,21 @@
       .back-to-top {
         backdrop-filter: blur(16px) saturate(165%) brightness(1.03);
         -webkit-backdrop-filter: blur(16px) saturate(165%) brightness(1.03);
+      }
+      .top-edge-blur {
+        height: calc(92px + env(safe-area-inset-top, 0px));
+      }
+      .top-edge-blur .teb-1 {
+        backdrop-filter: blur(3px);
+        -webkit-backdrop-filter: blur(3px);
+      }
+      .top-edge-blur .teb-2 {
+        backdrop-filter: blur(7px);
+        -webkit-backdrop-filter: blur(7px);
+      }
+      .top-edge-blur .teb-3 {
+        backdrop-filter: blur(12px) saturate(130%);
+        -webkit-backdrop-filter: blur(12px) saturate(130%);
       }
       .topbar {
         top: calc(10px + env(safe-area-inset-top));
@@ -1542,28 +1674,16 @@
         border-radius: 26px;
         margin-bottom: 20px;
       }
-      .search-row {
+      .controls-top {
         gap: 8px;
       }
-      .search-wrap {
-        flex: 1 1 100%;
-      }
-      .search-icon {
-        left: 14px;
-      }
-      /* 16px minimum prevents iOS Safari forced auto-zoom on focus */
-      .search-input {
-        font-size: 16px;
-        min-height: 44px;
-        padding: 10px 14px 10px 40px;
-        border-radius: 18px;
-      }
       .result-count {
-        font-size: 0.8rem;
-        padding-left: 4px;
+        font-size: 0.78rem;
+        padding-left: 2px;
       }
-      /* Single-row horizontal snap-scrolling pill rail with soft right fade */
-      .filter-pills {
+      /* Single-row horizontal snap-scrolling pill & tag rails with soft right fade */
+      .filter-pills,
+      .quick-tags {
         flex-wrap: nowrap;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
@@ -1572,10 +1692,12 @@
         gap: 7px;
         padding: 2px 26px 4px 2px;
         margin: 0 -2px;
+        width: 100%;
         -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
         mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
       }
-      .filter-pills::-webkit-scrollbar {
+      .filter-pills::-webkit-scrollbar,
+      .quick-tags::-webkit-scrollbar {
         display: none;
       }
       .filter-pill {
@@ -1584,6 +1706,19 @@
         min-height: 38px;
         padding: 7px 14px;
         font-size: 0.82rem;
+      }
+      .quick-tags-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding-top: 8px;
+      }
+      .tag-chip {
+        flex: 0 0 auto;
+        scroll-snap-align: start;
+        min-height: 34px;
+        padding: 6px 12px;
+        font-size: 0.79rem;
       }
       .section-header {
         margin: 4px 0 12px;
@@ -1676,6 +1811,7 @@
 </head>
 <body>
   <div class="ambient-canvas" aria-hidden="true"></div>
+  <div class="top-edge-blur" aria-hidden="true"><span class="teb-1"></span><span class="teb-2"></span><span class="teb-3"></span></div>
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="/">
@@ -1709,32 +1845,35 @@
       <div class="stats-bar">
         <div class="stat-chip"><strong id="statTotalRepos">26</strong><span class="stat-label">开源项目<span class="stat-en"> / Repositories</span></span></div>
         <div class="stat-chip"><strong id="statLiveApps">8</strong><span class="stat-label">在线应用<span class="stat-en"> / Live Pages</span></span></div>
-        <div class="stat-chip"><strong>100%</strong><span class="stat-label">开源免费<span class="stat-en"> · Open Source</span></span></div>
+        <div class="stat-chip"><strong>100%</strong><span class="stat-label">开源免费<span class="stat-en"> / Open Source</span></span></div>
       </div>
     </section>
 
-    <section class="controls" aria-label="Project Search and Filters">
-      <div class="search-row">
-        <div class="search-wrap">
-          <span class="search-icon" aria-hidden="true">🔍</span>
-          <input
-            id="searchInput"
-            class="search-input"
-            type="search"
-            aria-label="搜索项目名称、关键词或技术栈"
-            placeholder="按 / 快速搜索项目名称、关键词或技术栈（如 WebGPU、Canon、Live Photo、fnOS、ESP32）..."
-            autocomplete="off"
-          >
+    <section class="controls" aria-label="Project Filters and Quick Tags">
+      <div class="controls-top">
+        <div class="filter-pills" role="tablist" aria-label="Category filters">
+          <button type="button" class="filter-pill active" role="tab" aria-selected="true" data-filter="all">全部 (26)</button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="pinned" id="pinnedFilterPill">📌 置顶精选 (6)</button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="web">🌐 在线 Web 工具 (8)</button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="media">🎬 影像与桌面工具 (7)</button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="hardware">🔧 硬件与 Linux 移植 (8)</button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="nlp">📚 语言与 AI 技能 (3)</button>
         </div>
         <div class="result-count" id="resultCount">显示 26 / 26 个项目</div>
       </div>
-      <div class="filter-pills" role="tablist" aria-label="Category filters">
-        <button type="button" class="filter-pill active" role="tab" aria-selected="true" data-filter="all">全部 (26)</button>
-        <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="pinned" id="pinnedFilterPill">📌 置顶精选 (6)</button>
-        <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="web">🌐 在线 Web 工具 (8)</button>
-        <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="media">🎬 影像与桌面工具 (7)</button>
-        <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="hardware">🔧 硬件与 Linux 移植 (8)</button>
-        <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="nlp">📚 语言与 AI 技能 (3)</button>
+      <div class="quick-tags-row" aria-label="Quick tag filters">
+        <span class="quick-tags-label">快捷标签</span>
+        <div class="quick-tags" id="quickTags">
+          <button type="button" class="tag-chip" aria-pressed="false" data-tag="webgpu|webassembly|wasm">WebGPU / WASM</button>
+          <button type="button" class="tag-chip" aria-pressed="false" data-tag="canon|cr3|film|live photo|exif|screenshot|image">影像 / RAW</button>
+          <button type="button" class="tag-chip" aria-pressed="false" data-tag="canvas|audio|vinyl|spectrum">音频 / Canvas</button>
+          <button type="button" class="tag-chip" aria-pressed="false" data-tag="bluetooth|ble">蓝牙 / BLE</button>
+          <button type="button" class="tag-chip" aria-pressed="false" data-tag="fnos|armbian|linux|ubuntu">飞牛 fnOS / Linux</button>
+          <button type="button" class="tag-chip" aria-pressed="false" data-tag="esp32|kindle|e-ink|amlogic|folotoy">ESP32 / 硬件</button>
+          <button type="button" class="tag-chip" aria-pressed="false" data-tag="windows|wpf|powershell|c#">Windows 桌面</button>
+          <button type="button" class="tag-chip" aria-pressed="false" data-tag="hangul|hanja|korean|agent-skill|codex">韩语 / AI 技能</button>
+          <button type="button" class="tag-chip" aria-pressed="false" data-tag="qr-code|cash|solar-terms|emotion|offline|local-first">离线小工具</button>
+        </div>
       </div>
     </section>
 
@@ -2391,18 +2530,21 @@
         syncBgmUi();
       }
 
-      const searchInput = document.getElementById("searchInput");
-      function syncSearchPlaceholder() {
-        if (!searchInput) return;
-        const compact = Boolean(mobileMq && mobileMq.matches);
-        searchInput.placeholder = compact
-          ? "搜索项目、关键词或技术栈..."
-          : "按 / 快速搜索项目名称、关键词或技术栈（如 WebGPU、Canon、Live Photo、fnOS、ESP32）...";
+      const brandMark = document.querySelector(".brand-mark");
+      if (brandMark) {
+        brandMark.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          brandMark.classList.remove("is-spinning");
+          void brandMark.offsetWidth;
+          brandMark.classList.add("is-spinning");
+        });
+        brandMark.addEventListener("animationend", function () {
+          brandMark.classList.remove("is-spinning");
+        });
       }
-      syncSearchPlaceholder();
-      if (mobileMq && typeof mobileMq.addEventListener === "function") {
-        mobileMq.addEventListener("change", syncSearchPlaceholder);
-      }
+
+      const tagChips = Array.from(document.querySelectorAll("#quickTags .tag-chip"));
       const filterPills = Array.from(document.querySelectorAll(".filter-pill"));
       const projectGrid = document.getElementById("projectGrid");
       const cards = Array.from(document.querySelectorAll("#projectGrid .card"));
@@ -2412,6 +2554,7 @@
       const resetFiltersBtn = document.getElementById("resetFiltersBtn");
       const topbarReposLink = document.querySelector('.topbar-actions a[href*="tab=repositories"]');
       const statStrongs = Array.from(document.querySelectorAll(".stats-bar .stat-chip strong"));
+      let currentTag = "";
 
       const NLP_KEYWORDS = ["hangul", "hanja", "nlp", "agent-skill", "claude-code", "skill", "llm", "dictionary", "translator"];
       const HARDWARE_KEYWORDS = ["armbian", "esp32", "linux", "kernel", "driver", "bcm", "ubuntu", "kindle", "gpio", "jtag", "openocd", "firmware", "adb", "root", "mipi", "amlogic", "e-ink", "ble-reader", "systemproxy"];
@@ -2585,7 +2728,7 @@
 
       function initG2Fallback() {
         if (supportsNativeSquircle) return;
-        const selector = ".topbar-inner, .brand-mark, .stat-chip, .controls, .search-wrap, .filter-pill, .card, .btn-ghost, .btn-primary, .btn-secondary, .empty-state, .back-to-top";
+        const selector = ".topbar-inner, .brand-mark, .stat-chip, .controls, .filter-pill, .tag-chip, .card, .btn-ghost, .btn-primary, .btn-secondary, .empty-state, .back-to-top";
         const targets = Array.from(document.querySelectorAll(selector));
 
         // Pass 1 (Read): capture intended CSS border-radius BEFORE setting border-radius: 0
@@ -2934,7 +3077,7 @@
           else if (f === "nlp") pill.textContent = "📚 语言与 AI 技能 (" + counts.nlp + ")";
         });
         if (emptyStateText) {
-          emptyStateText.textContent = "没有找到匹配的项目，请尝试更换关键词或切换回「全部 (" + total + ")」。";
+          emptyStateText.textContent = "没有找到匹配的项目，请尝试切换标签或返回「全部 (" + total + ")」。";
         }
       }
 
@@ -2942,11 +3085,21 @@
         if (!window.history || typeof window.history.replaceState !== "function" || typeof URLSearchParams !== "function") return;
         const params = new URLSearchParams();
         if (currentFilter && currentFilter !== "all") params.set("cat", currentFilter);
-        const q = searchInput.value.trim();
-        if (q) params.set("q", q);
+        if (currentTag) params.set("tag", currentTag);
         const query = params.toString();
         const nextUrl = window.location.pathname + (query ? "?" + query : "") + window.location.hash;
         window.history.replaceState(null, "", nextUrl);
+      }
+
+      function cardMatchesTag(card, tagSpec) {
+        if (!tagSpec) return true;
+        if (card._searchText === undefined) {
+          card._searchText = card.textContent.toLowerCase();
+        }
+        const terms = tagSpec.toLowerCase().split("|").filter(Boolean);
+        return terms.some(function (term) {
+          return card._searchText.indexOf(term) !== -1;
+        });
       }
 
       function setActiveFilter(filterKey, syncUrl) {
@@ -2960,8 +3113,36 @@
         applyFilters(syncUrl);
       }
 
+      function setActiveTag(tagSpec, syncUrl) {
+        const nextTag = tagSpec || "";
+        currentTag = nextTag;
+        if (nextTag && currentFilter !== "all") {
+          const hasMatchInCat = cards.some(function (card) {
+            const cat = card.getAttribute("data-category");
+            const isPinned = card.getAttribute("data-pinned") === "true";
+            const matchesCat = currentFilter === "pinned" ? isPinned : cat === currentFilter;
+            return matchesCat && cardMatchesTag(card, nextTag);
+          });
+          if (!hasMatchInCat) {
+            currentFilter = "all";
+            filterPills.forEach(function (p) {
+              const active = (p.getAttribute("data-filter") || "all") === "all";
+              p.classList.toggle("active", active);
+              p.setAttribute("aria-selected", active ? "true" : "false");
+              applyG2ToElement(p);
+            });
+          }
+        }
+        tagChips.forEach(function (chip) {
+          const active = Boolean(currentTag) && chip.getAttribute("data-tag") === currentTag;
+          chip.classList.toggle("active", active);
+          chip.setAttribute("aria-pressed", active ? "true" : "false");
+          applyG2ToElement(chip);
+        });
+        applyFilters(syncUrl);
+      }
+
       function applyFilters(syncUrl) {
-        const q = searchInput.value.trim().toLowerCase();
         let visible = 0;
 
         cards.forEach(function (card) {
@@ -2970,12 +3151,9 @@
           const matchesCat =
             currentFilter === "all" ||
             (currentFilter === "pinned" ? isPinned : cat === currentFilter);
-          if (card._searchText === undefined) {
-            card._searchText = card.textContent.toLowerCase();
-          }
-          const matchesQuery = !q || card._searchText.indexOf(q) !== -1;
+          const matchesTag = cardMatchesTag(card, currentTag);
 
-          const show = matchesCat && matchesQuery;
+          const show = matchesCat && matchesTag;
           card.hidden = !show;
           if (show) visible += 1;
         });
@@ -3118,61 +3296,56 @@
         });
       });
 
+      tagChips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          const tagSpec = chip.getAttribute("data-tag") || "";
+          setActiveTag(currentTag === tagSpec ? "" : tagSpec, true);
+          if (mobileMq && mobileMq.matches && typeof chip.scrollIntoView === "function") {
+            chip.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+          }
+        });
+      });
+
       const backToTopBtn = document.getElementById("backToTop");
-      if (backToTopBtn) {
-        let bttTicking = false;
-        function updateBackToTop() {
-          bttTicking = false;
-          backToTopBtn.classList.toggle("visible", window.scrollY > 420);
+      let scrollTicking = false;
+      function updateScrollUi() {
+        scrollTicking = false;
+        const y = window.scrollY || 0;
+        document.body.classList.toggle("is-scrolled", y > 10);
+        if (backToTopBtn) {
+          backToTopBtn.classList.toggle("visible", y > 420);
         }
-        window.addEventListener("scroll", function () {
-          if (bttTicking) return;
-          bttTicking = true;
-          window.requestAnimationFrame(updateBackToTop);
-        }, { passive: true });
+      }
+      window.addEventListener("scroll", function () {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        window.requestAnimationFrame(updateScrollUi);
+      }, { passive: true });
+      if (backToTopBtn) {
         backToTopBtn.addEventListener("click", function () {
           window.scrollTo({ top: 0, behavior: "smooth" });
         });
-        updateBackToTop();
       }
-
-      searchInput.addEventListener("input", function () {
-        applyFilters(true);
-      });
+      updateScrollUi();
 
       if (resetFiltersBtn) {
         resetFiltersBtn.addEventListener("click", function () {
-          searchInput.value = "";
+          setActiveTag("", false);
           setActiveFilter("all", true);
-          searchInput.focus();
         });
       }
 
-      window.addEventListener("keydown", function (e) {
-        if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey) {
-          const tag = document.activeElement ? document.activeElement.tagName : "";
-          if (tag !== "INPUT" && tag !== "TEXTAREA") {
-            e.preventDefault();
-            searchInput.focus();
-            searchInput.select();
-          }
-        } else if (e.key === "Escape" && document.activeElement === searchInput && searchInput.value) {
-          searchInput.value = "";
-          applyFilters(true);
-        }
-      });
-
-      // Restore initial filter/search from URL params if present
+      // Restore initial filter/tag from URL params if present
       if (typeof URLSearchParams === "function") {
         const initParams = new URLSearchParams(window.location.search);
-        const initQ = initParams.get("q");
+        const initTag = initParams.get("tag") || initParams.get("q");
         const initCat = initParams.get("cat");
-        if (initQ) searchInput.value = initQ;
         const validFilters = filterPills.map(function (p) { return p.getAttribute("data-filter"); });
         if (initCat && validFilters.indexOf(initCat) !== -1) {
           setActiveFilter(initCat, false);
-        } else if (initQ) {
-          applyFilters(false);
+        }
+        if (initTag) {
+          setActiveTag(initTag, false);
         }
       }
 
