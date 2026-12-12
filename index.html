@@ -678,7 +678,12 @@
     }
 
     .g2-fallback-host {
-      border-color: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+
+    .g2-fallback-host.card::before {
+      border-radius: 0;
     }
 
     .card.is-pinned.g2-fallback-host,
@@ -687,6 +692,22 @@
       background-origin: border-box;
       background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.84) 0%, rgba(253, 236, 244, 0.78) 50%, rgba(230, 243, 253, 0.80) 100%);
       animation: none;
+    }
+
+    .search-wrap.g2-fallback-host {
+      background: var(--glass-input);
+      border-radius: 22px;
+    }
+
+    .search-wrap.g2-fallback-host .search-input {
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      border-radius: 0;
+    }
+
+    .search-wrap.g2-fallback-host .search-input:focus {
+      box-shadow: none;
     }
 
     .g2-rim-svg {
@@ -2504,6 +2525,10 @@
 
       function applyG2ToElement(el) {
         if (supportsNativeSquircle || !el) return;
+        const isVoidMedia = el.tagName === "IMG" || el.tagName === "INPUT";
+        if (!isVoidMedia && !el.classList.contains("g2-fallback-host")) {
+          el.classList.add("g2-fallback-host");
+        }
         const rect = el.getBoundingClientRect();
         if (rect.width < 4 || rect.height < 4) return;
         const cs = window.getComputedStyle(el);
@@ -2514,14 +2539,16 @@
         el.style.clipPath = 'path("' + clipD + '")';
         el.style.webkitClipPath = 'path("' + clipD + '")';
 
-        const needsRim = el.matches(".topbar-inner, .controls, .stat-chip, .hero-badge, .card, .empty-state, .back-to-top");
-        if (needsRim) {
-          el.classList.add("g2-fallback-host");
+        if (!isVoidMedia) {
+          if (cs.position === "static") {
+            el.style.position = "relative";
+          }
           const isPinnedCard = el.classList.contains("is-pinned");
-          const strokeW = isPinnedCard ? 2.25 : 1.35;
-          const rimD = buildG2SquirclePath(rect.width, rect.height, r, strokeW * 0.55);
+          const isPrimaryBtn = el.classList.contains("btn-primary") || (el.classList.contains("filter-pill") && el.classList.contains("active"));
+          const strokeW = isPinnedCard ? 2.4 : 1.35;
+          const rimD = buildG2SquirclePath(rect.width, rect.height, r, strokeW * 0.5);
           let svg = el.querySelector(":scope > .g2-rim-svg");
-          const modeKey = isPinnedCard ? "pinned" : "glass";
+          const modeKey = isPinnedCard ? "pinned" : (isPrimaryBtn ? "primary" : "glass");
           if (svg && svg.getAttribute("data-rim-mode") !== modeKey) {
             svg.remove();
             svg = null;
@@ -2549,12 +2576,18 @@
                   ["75%", "#56c2ff"],
                   ["100%", "#a78bfa"]
                 ]
-              : [
-                  ["0%", "rgba(255,255,255,0.96)"],
-                  ["35%", "rgba(255,255,255,0.42)"],
-                  ["68%", "rgba(165,209,243,0.52)"],
-                  ["100%", "rgba(255,255,255,0.92)"]
-                ];
+              : isPrimaryBtn
+                ? [
+                    ["0%", "rgba(255,255,255,0.85)"],
+                    ["50%", "rgba(255,255,255,0.45)"],
+                    ["100%", "rgba(255,255,255,0.75)"]
+                  ]
+                : [
+                    ["0%", "rgba(255,255,255,0.96)"],
+                    ["35%", "rgba(255,255,255,0.48)"],
+                    ["68%", "rgba(165,209,243,0.58)"],
+                    ["100%", "rgba(255,255,255,0.94)"]
+                  ];
             stops.forEach(function (stopCfg) {
               const st = document.createElementNS(ns, "stop");
               st.setAttribute("offset", stopCfg[0]);
@@ -2594,7 +2627,7 @@
 
       function initG2Fallback() {
         if (supportsNativeSquircle) return;
-        const selector = ".topbar-inner, .brand-mark, .hero-badge, .stat-chip, .controls, .search-input, .filter-pill, .card, .btn-ghost, .btn-primary, .btn-secondary, .empty-state, .back-to-top";
+        const selector = ".topbar-inner, .brand-mark, .hero-badge, .stat-chip, .controls, .search-wrap, .filter-pill, .card, .btn-ghost, .btn-primary, .btn-secondary, .empty-state, .back-to-top";
         if (typeof ResizeObserver === "function") {
           g2Observer = new ResizeObserver(function (entries) {
             entries.forEach(function (entry) {
@@ -2908,6 +2941,7 @@
           const active = (p.getAttribute("data-filter") || "all") === currentFilter;
           p.classList.toggle("active", active);
           p.setAttribute("aria-selected", active ? "true" : "false");
+          applyG2ToElement(p);
         });
         applyFilters(syncUrl);
       }
