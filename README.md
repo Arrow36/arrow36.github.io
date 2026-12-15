@@ -4,7 +4,7 @@
 🪞 **镜像 / GitHub Pages Mirror:** [https://arrow36.github.io/](https://arrow36.github.io/)  
 🗺️ **站点地图 / Sitemap:** [https://git.arrow36.com/sitemap.xml](https://git.arrow36.com/sitemap.xml)
 
-本仓库托管了 [Arrow36](https://github.com/Arrow36) 的个人开源项目导航主页（共 26 个公开项目，已接入 GitHub Actions 自动同步仓库与 Pinned 置顶列表），采用 Apple 液态玻璃 + G2 连续曲率设计，并内置完整的 SEO 元数据与自动生成的 `JSON-LD` 结构化数据。
+本仓库托管了 [Arrow36](https://github.com/Arrow36) 的个人开源项目导航主页（共 27 个公开项目，已接入 GitHub Actions 自动同步仓库与 Pinned 置顶列表），采用 Apple 液态玻璃 + G2 连续曲率设计，并内置完整的 SEO 元数据与自动生成的 `JSON-LD` 结构化数据。
 
 ---
 
@@ -31,8 +31,9 @@
 - **[cyber-tissue](https://github.com/Arrow36/cyber-tissue)** — 赛博抽纸 (Cyber Tissue) — 基于 Canvas 2D 布料粒子与碰撞物理模拟的纯前端互动解压抽纸网页 | Interactive 2D cloth physics tissue box simulator
 - **[metube-fnos-media-library](https://github.com/Arrow36/metube-fnos-media-library)** — 使用 MeTube + yt-dlp 下载 YouTube 视频并自动生成 NFO 元数据、封面与字幕，无缝导入飞牛影视 (fnOS) / Jellyfin / Emby 媒体库
 
-## 🔧 嵌入式硬件、Linux 移植与驱动修复 / Hardware, Linux & Drivers (8)
+## 🔧 嵌入式硬件、Linux 移植与驱动修复 / Hardware, Linux & Drivers (9)
 
+- **[Hi3798CV200](https://github.com/Arrow36/Hi3798CV200)** — 海思 Hi3798CV200 广电融合网关机顶盒（银河 HDC6910-90 / 九洲 DVC-8178）改造指南：无损内存 Root 引导、11.3 MB/s 整盘备份、预编译 MT7601U 驱动、2026 根证书与 Android 5.1 精简适配
 - **[c10h-sk-l1001-s905l3a-armbian-fnos](https://github.com/Arrow36/c10h-sk-l1001-s905l3a-armbian-fnos)** — 天翼智屏 C10H (创维 SK-L1001 / S905L3A) 外置启动 Armbian 桌面与飞牛 fnOS 适配：MIPI-DSI 内屏、JD9366TC 触控与 W2 Wi-Fi 驱动 | Linux on Skyworth SK-L1001
 - **[FoloToy_AI_Passport_Rescue_GPIO18_19](https://github.com/Arrow36/FoloToy_AI_Passport_Rescue_GPIO18_19)** — FoloToy AI Passport (ESP32-C3) 误改 GPIO18/19 导致 USB 失联与 esptool 超时的救砖指南：WinUSB Interface 2 修复与 OpenOCD JTAG 刷机恢复
 - **[ai-passport-csi-esp32c3](https://github.com/Arrow36/ai-passport-csi-esp32c3)** — Turn FoloToy AI Passport (ESP32-C3) into a portable Wi-Fi CSI (Channel State Information) & motion disturbance monitor | 便携式 Wi-Fi CSI 信道感知观察仪

@@ -1,7 +1,7 @@
 {
   "owner": "Arrow36",
   "siteUrl": "https://git.arrow36.com/",
-  "updatedAt": "2026-12-13T07:08:43Z",
+  "updatedAt": "2026-12-15T17:16:53Z",
   "pinned": [
     "Bluetooth-Music-Canvas",
     "neon-noise",
@@ -11,6 +11,30 @@
     "Hangul-Hanja-mixed-script-CF"
   ],
   "repos": [
+    {
+      "name": "Hi3798CV200",
+      "html_url": "https://github.com/Arrow36/Hi3798CV200",
+      "description": "海思 Hi3798CV200 广电融合网关机顶盒（银河 HDC6910-90 / 九洲 DVC-8178）改造指南：无损内存 Root 引导、11.3 MB/s 整盘备份、预编译 MT7601U 驱动、2026 根证书与 Android 5.1 精简适配",
+      "homepage": "",
+      "has_pages": false,
+      "language": "Python",
+      "topics": [
+        "android-tv",
+        "dvc-8178",
+        "fastboot",
+        "firmware",
+        "hdc6910-90",
+        "hi3798cv200",
+        "hisilicon",
+        "linux-driver",
+        "mt7601u",
+        "set-top-box"
+      ],
+      "created_at": "2026-12-15T09:48:50Z",
+      "category": "hardware",
+      "cat_badge": "Embedded Linux",
+      "is_live": false
+    },
     {
       "name": "ToLivePhoto",
       "html_url": "https://github.com/Arrow36/ToLivePhoto",
