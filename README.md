@@ -4,14 +4,15 @@
 🪞 **镜像 / GitHub Pages Mirror:** [https://arrow36.github.io/](https://arrow36.github.io/)  
 🗺️ **站点地图 / Sitemap:** [https://git.arrow36.com/sitemap.xml](https://git.arrow36.com/sitemap.xml)
 
-本仓库托管了 [Arrow36](https://github.com/Arrow36) 的个人开源项目导航主页（共 27 个公开项目，已接入 GitHub Actions 自动同步仓库与 Pinned 置顶列表），采用 Apple 液态玻璃 + G2 连续曲率设计，并内置完整的 SEO 元数据与自动生成的 `JSON-LD` 结构化数据。
+本仓库托管了 [Arrow36](https://github.com/Arrow36) 的个人开源项目导航主页（共 28 个公开项目，已接入 GitHub Actions 自动同步仓库与 Pinned 置顶列表），采用 Apple 液态玻璃 + G2 连续曲率设计，并内置完整的 SEO 元数据与自动生成的 `JSON-LD` 结构化数据。
 
 ---
 
-## 🌐 在线 Web 工具 / Live Web Apps (8)
+## 🌐 在线 Web 工具 / Live Web Apps (9)
 
 | 项目 | 在线体验 | 简介 |
 | --- | --- | --- |
+| [ElenaLin-Planner-fan-made](https://github.com/Arrow36/ElenaLin-Planner-fan-made) | [Launch ↗](https://planner.arrow36.com/) | 基于 ElenaLin 青青 2026 年计划本制作的 2027 粉丝自制版。支持六种布局、实时配色预览和本地 PDF 导出，可打印或导入 Goodnotes。 |
 | [filmnet-realgrain-web](https://github.com/Arrow36/filmnet-realgrain-web) 📌 | [Launch ↗](https://arrow36.github.io/filmnet-realgrain-web/) | Local WebGPU/WASM AI Film Emulation, Color Grading & RealGrain Tool in Browser \| 浏览器本地运行的 FilmNet AI 胶片调色与 RealGrain 颗粒工具，图片无需上传 |
 | [SewShot](https://github.com/Arrow36/SewShot) | [Launch ↗](https://arrow36.github.io/SewShot/) | 在浏览器本地拼接截图：自动去重、接缝微调、裁剪与 PNG / JPG / 分段导出。Local-first screenshot stitching in your browser. |
 | [qr-code-xp](https://github.com/Arrow36/qr-code-xp) | [Launch ↗](https://arrow36.github.io/qr-code-xp/) | A Windows XP–styled QR code workbench for generating, scanning, analyzing, and exporting QR codes. 一个 Windows XP 风格的二维码实验台，支持生成、扫码、编码分析和自定义分辨率导出。 |
