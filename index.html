@@ -40,7 +40,7 @@
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
-              {
+                {
     "@context": "https://schema.org",
     "@graph": [
       {
@@ -163,12 +163,18 @@
             "@type": "ListItem",
             "position": 6,
             "item": {
-              "@type": "SoftwareSourceCode",
+              "@type": "SoftwareApplication",
               "name": "Hangul-Hanja-mixed-script-CF",
-              "programmingLanguage": "JavaScript",
+              "applicationCategory": "UtilitiesApplication",
+              "operatingSystem": "Web Browser",
+              "url": "https://hanja.arrow36.com",
               "codeRepository": "https://github.com/Arrow36/Hangul-Hanja-mixed-script-CF",
-              "url": "https://github.com/Arrow36/Hangul-Hanja-mixed-script-CF",
-              "description": "Serverless Hangul-to-Hanja mixed-script converter on Cloudflare Workers + D1 + Kiwi WASM | 基于 Cloudflare 免费架构的韩汉混写转换器 (국한문혼용 변환기)"
+              "description": "Serverless Hangul-to-Hanja mixed-script converter on Cloudflare Workers + D1 + Kiwi WASM | 基于 Cloudflare 免费架构的韩汉混写转换器 (국한문혼용 변환기)",
+              "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD"
+              }
             }
           },
           {
@@ -1859,7 +1865,7 @@
       </p>
       <div class="stats-bar">
         <div class="stat-chip"><strong id="statTotalRepos">28</strong><span class="stat-label">开源项目<span class="stat-en"> / Repositories</span></span></div>
-        <div class="stat-chip"><strong id="statLiveApps">9</strong><span class="stat-label">在线应用<span class="stat-en"> / Live Pages</span></span></div>
+        <div class="stat-chip"><strong id="statLiveApps">10</strong><span class="stat-label">在线应用<span class="stat-en"> / Live Pages</span></span></div>
         <div class="stat-chip"><strong>100%</strong><span class="stat-label">开源免费<span class="stat-en"> / Open Source</span></span></div>
       </div>
     </section>
@@ -1869,10 +1875,10 @@
         <div class="filter-pills" id="quickTags" role="tablist" aria-label="Unified category and tag filters">
           <button type="button" class="filter-pill active" role="tab" aria-selected="true" data-filter="all">全部 (28)</button>
           <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="pinned" id="pinnedFilterPill">📌 置顶精选 (6)</button>
-          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="web">🌐 在线 Web 工具 (9)</button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="web">🌐 在线 Web 工具 (10)</button>
           <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="media">🎬 影像与桌面工具 (7)</button>
           <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="hardware">🔧 硬件与 Linux 移植 (9)</button>
-          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="nlp">📚 语言与 AI 技能 (3)</button>
+          <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="nlp">📚 语言与 AI 技能 (2)</button>
           <button type="button" class="tag-chip" aria-pressed="false" data-tag="webgpu|webassembly|wasm">WebGPU / WASM</button>
           <button type="button" class="tag-chip" aria-pressed="false" data-tag="canon|cr3|film|live photo|exif|screenshot">影像 / RAW</button>
           <button type="button" class="tag-chip" aria-pressed="false" data-tag="bluetooth|ble|audio|vinyl">蓝牙 / 音频</button>
@@ -1951,7 +1957,7 @@
           </div>
         </article>
 
-        <article class="card is-pinned" data-category="hardware" data-repo="kindle4-flip-clock" data-default-order="20" data-pinned="true">
+        <article class="card is-pinned" data-category="hardware" data-repo="kindle4-flip-clock" data-default-order="21" data-pinned="true">
           <div>
             <div class="card-top">
               <h3 class="card-title"><a href="https://github.com/Arrow36/kindle4-flip-clock" target="_blank" rel="noopener noreferrer">kindle4-flip-clock</a></h3>
@@ -1970,7 +1976,7 @@
           </div>
         </article>
 
-        <article class="card is-pinned" data-category="media" data-repo="RAWBurst2DNG" data-default-order="11" data-pinned="true">
+        <article class="card is-pinned" data-category="media" data-repo="RAWBurst2DNG" data-default-order="12" data-pinned="true">
           <div>
             <div class="card-top">
               <h3 class="card-title"><a href="https://github.com/Arrow36/RAWBurst2DNG" target="_blank" rel="noopener noreferrer">RAWBurst2DNG</a></h3>
@@ -1989,12 +1995,12 @@
           </div>
         </article>
 
-        <article class="card is-pinned" data-category="nlp" data-repo="Hangul-Hanja-mixed-script-CF" data-default-order="26" data-pinned="true">
+        <article class="card is-pinned" data-category="web" data-repo="Hangul-Hanja-mixed-script-CF" data-default-order="9" data-pinned="true">
           <div>
             <div class="card-top">
-              <h3 class="card-title"><a href="https://github.com/Arrow36/Hangul-Hanja-mixed-script-CF" target="_blank" rel="noopener noreferrer">Hangul-Hanja-mixed-script-CF</a></h3>
+              <h3 class="card-title"><a href="https://hanja.arrow36.com" target="_blank" rel="noopener noreferrer">Hangul-Hanja-mixed-script-CF</a></h3>
               <div class="badge-row">
-                <span class="cat-badge">Cloudflare</span>
+                <span class="cat-badge is-live">Live Web</span>
                 <span class="lang-badge">JavaScript</span>
               </div>
             </div>
@@ -2004,7 +2010,8 @@
             <span class="topic">cloudflare-workers</span><span class="topic">cloudflare-d1</span><span class="topic">kiwi-nlp</span><span class="topic">webassembly</span><span class="topic">hanja</span>
           </div>
           <div class="card-actions">
-            <a class="btn-secondary" href="https://github.com/Arrow36/Hangul-Hanja-mixed-script-CF" target="_blank" rel="noopener noreferrer">GitHub 源码 ↗</a>
+            <a class="btn-primary" href="https://hanja.arrow36.com" target="_blank" rel="noopener noreferrer">🚀 在线体验 / Launch</a>
+            <a class="btn-secondary" href="https://github.com/Arrow36/Hangul-Hanja-mixed-script-CF" target="_blank" rel="noopener noreferrer">GitHub 源码</a>
           </div>
         </article>
 
@@ -2128,7 +2135,7 @@
           </div>
         </article>
 
-        <article class="card" data-category="media" data-repo="ToLivePhoto" data-default-order="9">
+        <article class="card" data-category="media" data-repo="ToLivePhoto" data-default-order="10">
           <div>
             <div class="card-top">
               <h3 class="card-title"><a href="https://github.com/Arrow36/ToLivePhoto" target="_blank" rel="noopener noreferrer">ToLivePhoto</a></h3>
@@ -2147,7 +2154,7 @@
           </div>
         </article>
 
-        <article class="card" data-category="media" data-repo="SurfaceHeadphones-Control" data-default-order="10">
+        <article class="card" data-category="media" data-repo="SurfaceHeadphones-Control" data-default-order="11">
           <div>
             <div class="card-top">
               <h3 class="card-title"><a href="https://github.com/Arrow36/SurfaceHeadphones-Control" target="_blank" rel="noopener noreferrer">SurfaceHeadphones-Control</a></h3>
@@ -2166,7 +2173,7 @@
           </div>
         </article>
 
-        <article class="card" data-category="media" data-repo="OWLib-DataTool-GUI" data-default-order="12">
+        <article class="card" data-category="media" data-repo="OWLib-DataTool-GUI" data-default-order="13">
           <div>
             <div class="card-top">
               <h3 class="card-title"><a href="https://github.com/Arrow36/OWLib-DataTool-GUI" target="_blank" rel="noopener noreferrer">OWLib-DataTool-GUI</a></h3>
@@ -2185,7 +2192,7 @@
           </div>
         </article>
 
-        <article class="card" data-category="media" data-repo="bluetooth-wifi-radar" data-default-order="13">
+        <article class="card" data-category="media" data-repo="bluetooth-wifi-radar" data-default-order="14">
           <div>
             <div class="card-top">
               <h3 class="card-title"><a href="https://github.com/Arrow36/bluetooth-wifi-radar" target="_blank" rel="noopener noreferrer">bluetooth-wifi-radar</a></h3>
@@ -2204,7 +2211,7 @@
           </div>
         </article>
 
-        <article class="card" data-category="media" data-repo="cyber-tissue" data-default-order="14">
+        <article class="card" data-category="media" data-repo="cyber-tissue" data-default-order="15">
           <div>
             <div class="card-top">
               <h3 class="card-title"><a href="https://github.com/Arrow36/cyber-tissue" target="_blank" rel="noopener noreferrer">cyber-tissue</a></h3>
@@ -2223,7 +2230,7 @@
           </div>
         </article>
 
-        <article class="card" data-category="media" data-repo="metube-fnos-media-library" data-default-order="15">
+        <article class="card" data-category="media" data-repo="metube-fnos-media-library" data-default-order="16">
           <div>
             <div class="card-top">
               <h3 class="card-title"><a href="https://github.com/Arrow36/metube-fnos-media-library" target="_blank" rel="noopener noreferrer">metube-fnos-media-library</a></h3>
@@ -2242,7 +2249,7 @@
           </div>
         </article>
 
-        <article class="card" data-category="hardware" data-repo="Hi3798CV200" data-default-order="16">
+        <article class="card" data-category="hardware" data-repo="Hi3798CV200" data-default-order="17">
           <div>
             <div class="card-top">
               <h3 class="card-title"><a href="https://github.com/Arrow36/Hi3798CV200" target="_blank" rel="noopener noreferrer">Hi3798CV200</a></h3>
@@ -2261,7 +2268,7 @@
           </div>
         </article>
 
-        <article class="card" data-category="hardware" data-repo="c10h-sk-l1001-s905l3a-armbian-fnos" data-default-order="17">
+        <article class="card" data-category="hardware" data-repo="c10h-sk-l1001-s905l3a-armbian-fnos" data-default-order="18">
           <div>
             <div class="card-top">
               <h3 class="card-title"><a href="https://github.com/Arrow36/c10h-sk-l1001-s905l3a-armbian-fnos" target="_blank" rel="noopener noreferrer">c10h-sk-l1001-s905l3a-armbian-fnos</a></h3>
@@ -2280,7 +2287,7 @@
           </div>
         </article>
 
-        <article class="card" data-category="hardware" data-repo="FoloToy_AI_Passport_Rescue_GPIO18_19" data-default-order="18">
+        <article class="card" data-category="hardware" data-repo="FoloToy_AI_Passport_Rescue_GPIO18_19" data-default-order="19">
           <div>
             <div class="card-top">
               <h3 class="card-title"><a href="https://github.com/Arrow36/FoloToy_AI_Passport_Rescue_GPIO18_19" target="_blank" rel="noopener noreferrer">FoloToy_AI_Passport_Rescue_GPIO18_19</a></h3>
@@ -2299,7 +2306,7 @@
           </div>
         </article>
 
-        <article class="card" data-category="hardware" data-repo="ai-passport-csi-esp32c3" data-default-order="19">
+        <article class="card" data-category="hardware" data-repo="ai-passport-csi-esp32c3" data-default-order="20">
           <div>
             <div class="card-top">
               <h3 class="card-title"><a href="https://github.com/Arrow36/ai-passport-csi-esp32c3" target="_blank" rel="noopener noreferrer">ai-passport-csi-esp32c3</a></h3>
@@ -2318,7 +2325,7 @@
           </div>
         </article>
 
-        <article class="card" data-category="hardware" data-repo="aidex-x-linx-ble-reader" data-default-order="21">
+        <article class="card" data-category="hardware" data-repo="aidex-x-linx-ble-reader" data-default-order="22">
           <div>
             <div class="card-top">
               <h3 class="card-title"><a href="https://github.com/Arrow36/aidex-x-linx-ble-reader" target="_blank" rel="noopener noreferrer">aidex-x-linx-ble-reader</a></h3>
@@ -2337,7 +2344,7 @@
           </div>
         </article>
 
-        <article class="card" data-category="hardware" data-repo="fnos-bcm4360-wl-repair" data-default-order="22">
+        <article class="card" data-category="hardware" data-repo="fnos-bcm4360-wl-repair" data-default-order="23">
           <div>
             <div class="card-top">
               <h3 class="card-title"><a href="https://github.com/Arrow36/fnos-bcm4360-wl-repair" target="_blank" rel="noopener noreferrer">fnos-bcm4360-wl-repair</a></h3>
@@ -2356,7 +2363,7 @@
           </div>
         </article>
 
-        <article class="card" data-category="hardware" data-repo="macbook9-ubuntu-audio-fix" data-default-order="23">
+        <article class="card" data-category="hardware" data-repo="macbook9-ubuntu-audio-fix" data-default-order="24">
           <div>
             <div class="card-top">
               <h3 class="card-title"><a href="https://github.com/Arrow36/macbook9-ubuntu-audio-fix" target="_blank" rel="noopener noreferrer">macbook9-ubuntu-audio-fix</a></h3>
@@ -2375,7 +2382,7 @@
           </div>
         </article>
 
-        <article class="card" data-category="hardware" data-repo="Enable-CodexSystemProxy" data-default-order="24">
+        <article class="card" data-category="hardware" data-repo="Enable-CodexSystemProxy" data-default-order="25">
           <div>
             <div class="card-top">
               <h3 class="card-title"><a href="https://github.com/Arrow36/Enable-CodexSystemProxy" target="_blank" rel="noopener noreferrer">Enable-CodexSystemProxy</a></h3>
@@ -2394,7 +2401,7 @@
           </div>
         </article>
 
-        <article class="card" data-category="nlp" data-repo="Hangul-Hanja-mixed-script" data-default-order="25">
+        <article class="card" data-category="nlp" data-repo="Hangul-Hanja-mixed-script" data-default-order="26">
           <div>
             <div class="card-top">
               <h3 class="card-title"><a href="https://github.com/Arrow36/Hangul-Hanja-mixed-script" target="_blank" rel="noopener noreferrer">Hangul-Hanja-mixed-script</a></h3>
@@ -2881,6 +2888,9 @@
         const topics = Array.isArray(raw.topics) ? raw.topics.filter(Boolean) : [];
         const hasPages = Boolean(raw.has_pages);
         let homepage = String(raw.homepage || "").trim();
+        if (homepage && !/^https?:\/\//i.test(homepage) && homepage.indexOf("://") === -1 && homepage.indexOf(".") !== -1 && !/\s/.test(homepage)) {
+          homepage = "https://" + homepage.replace(/^\/+/, "");
+        }
         if (!homepage && hasPages) {
           homepage = "https://arrow36.github.io/" + name + "/";
         }

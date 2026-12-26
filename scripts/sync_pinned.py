@@ -156,8 +156,19 @@ def fetch_pinned_repos(token: str) -> list[str]:
     return names
 
 
+def normalize_homepage(raw: str) -> str:
+    url = str(raw or "").strip()
+    if not url:
+        return ""
+    if re.match(r"^https?://", url, flags=re.I):
+        return url
+    if "://" not in url and "." in url and not any(ch.isspace() for ch in url):
+        return f"https://{url.lstrip('/')}"
+    return url
+
+
 def classify_repo(repo: dict) -> tuple[str, str, bool]:
-    homepage = repo["homepage"]
+    homepage = normalize_homepage(repo["homepage"])
     has_pages = repo["has_pages"]
     if has_pages or (homepage.startswith("http") and "github.com" not in homepage.lower()):
         return "web", "Live Web", True
@@ -208,7 +219,7 @@ def fetch_all_repos(token: str) -> list[dict]:
             continue
 
         has_pages = bool(raw.get("has_pages", False))
-        homepage = str(raw.get("homepage") or "").strip()
+        homepage = normalize_homepage(raw.get("homepage") or "")
         if not homepage and has_pages:
             homepage = f"https://arrow36.github.io/{name}/"
 
@@ -334,24 +345,29 @@ def _sync_existing_card_body(inner_html: str, repo: dict, prev_repo: dict | None
                 updated,
                 count=1,
             )
-        if prev_repo.get("homepage") != repo["homepage"] or prev_repo.get("has_pages") != repo["has_pages"]:
-            actions_html = _render_actions_inner(repo)
-            updated = re.sub(
-                r'(<div class="card-actions">\n).*?(\n[ \t]*</div>)',
-                lambda m: m.group(1) + actions_html + m.group(2),
-                updated,
-                count=1,
-                flags=re.S,
-            )
-            primary_url = html_lib.escape(
-                repo["homepage"] if (repo["is_live"] and repo["homepage"]) else repo["html_url"], quote=True
-            )
-            updated = re.sub(
-                r'(<h3 class="card-title"><a href=")[^"]+(")',
-                lambda m: m.group(1) + primary_url + m.group(2),
-                updated,
-                count=1,
-            )
+    homepage_changed = prev_repo is not None and (
+        normalize_homepage(prev_repo.get("homepage") or "") != repo["homepage"]
+        or prev_repo.get("has_pages") != repo["has_pages"]
+    )
+    missing_live_link = bool(repo["is_live"] and repo["homepage"] and html_lib.escape(repo["homepage"], quote=True) not in updated)
+    if homepage_changed or missing_live_link:
+        actions_html = _render_actions_inner(repo)
+        updated = re.sub(
+            r'(<div class="card-actions">\n).*?(\n[ \t]*</div>)',
+            lambda m: m.group(1) + actions_html + m.group(2),
+            updated,
+            count=1,
+            flags=re.S,
+        )
+        primary_url = html_lib.escape(
+            repo["homepage"] if (repo["is_live"] and repo["homepage"]) else repo["html_url"], quote=True
+        )
+        updated = re.sub(
+            r'(<h3 class="card-title"><a href=")[^"]+(")',
+            lambda m: m.group(1) + primary_url + m.group(2),
+            updated,
+            count=1,
+        )
     return updated
 
 

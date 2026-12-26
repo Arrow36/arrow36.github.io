@@ -8,7 +8,7 @@
 
 ---
 
-## 🌐 在线 Web 工具 / Live Web Apps (9)
+## 🌐 在线 Web 工具 / Live Web Apps (10)
 
 | 项目 | 在线体验 | 简介 |
 | --- | --- | --- |
@@ -21,6 +21,7 @@
 | [bushibushi-suzhou](https://github.com/Arrow36/bushibushi-suzhou) | [Launch ↗](https://arrow36.github.io/bushibushi-suzhou/) | 不时不食：苏州全年 24 节气与时令美食交互时间轴 \| Interactive Timeline of Suzhou Seasonal Cuisine & 24 Solar Terms |
 | [qingxu-atlas](https://github.com/Arrow36/qingxu-atlas) | [Launch ↗](https://arrow36.github.io/qingxu-atlas/) | 情绪图谱 (Qingxu Atlas) — 一张可拖拽、可缩放的交互式中文情绪词汇地图 \| Interactive Pan & Zoom Atlas of Chinese Emotion Vocabulary |
 | [Bluetooth-Music-Canvas](https://github.com/Arrow36/Bluetooth-Music-Canvas) 📌 | [Launch ↗](https://arrow36.github.io/Bluetooth-Music-Canvas/) | 极简高颜值 Android 蓝牙音频大屏看板 & 桌面黑胶悬浮球（支持电视/车机、毛玻璃唱针循迹、5频段频谱律动与流光歌词）\| Android TV & Car Vinyl Bluetooth Music Visualizer |
+| [Hangul-Hanja-mixed-script-CF](https://github.com/Arrow36/Hangul-Hanja-mixed-script-CF) 📌 | [Launch ↗](https://hanja.arrow36.com) | Serverless Hangul-to-Hanja mixed-script converter on Cloudflare Workers + D1 + Kiwi WASM \| 基于 Cloudflare 免费架构的韩汉混写转换器 (국한문혼용 변환기) |
 
 ## 🎬 影像、音频与桌面应用 / Media, Audio & Desktop Apps (7)
 
@@ -44,8 +45,7 @@
 - **[macbook9-ubuntu-audio-fix](https://github.com/Arrow36/macbook9-ubuntu-audio-fix)** — One-click Ubuntu / Linux internal speaker audio fix (CS4208 DKMS + PipeWire) for 12-inch MacBook 2016 (MacBook9,1) | MacBook 12寸 Linux 扬声器无声修复
 - **[Enable-CodexSystemProxy](https://github.com/Arrow36/Enable-CodexSystemProxy)** — 让 Windows 版 OpenAI Codex CLI 遵循系统代理（关闭 TUN 后仍可正常联网）| Force Windows Codex to respect system HTTP/SOCKS proxy without TUN mode
 
-## 📚 语言工具与 AI 技能 / NLP & AI Agent Skills (3)
+## 📚 语言工具与 AI 技能 / NLP & AI Agent Skills (2)
 
 - **[Hangul-Hanja-mixed-script](https://github.com/Arrow36/Hangul-Hanja-mixed-script)** — Hangul → Hanja mixed-script converter · 국한문혼용 변환기 · 韩文→汉谚混写转换器 | Dictionary, etymology & homonym selection
-- **[Hangul-Hanja-mixed-script-CF](https://github.com/Arrow36/Hangul-Hanja-mixed-script-CF)** 📌 — Serverless Hangul-to-Hanja mixed-script converter on Cloudflare Workers + D1 + Kiwi WASM | 基于 Cloudflare 免费架构的韩汉混写转换器 (국한문혼용 변환기)
 - **[web-app-icon](https://github.com/Arrow36/web-app-icon)** — AI Agent Skill for configuring & fixing iOS Safari 'Add to Home Screen' icons (apple-touch-icon) and PWA web app manifests | iPhone 主屏幕图标配置与修复 AI 技能
