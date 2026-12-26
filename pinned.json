@@ -1,7 +1,7 @@
 {
   "owner": "Arrow36",
   "siteUrl": "https://git.arrow36.com/",
-  "updatedAt": "2026-12-26T15:10:21Z",
+  "updatedAt": "2026-12-26T21:09:08Z",
   "pinned": [
     "Bluetooth-Music-Canvas",
     "neon-noise",
@@ -320,7 +320,7 @@
       "description": "Serverless Hangul-to-Hanja mixed-script converter on Cloudflare Workers + D1 + Kiwi WASM | 基于 Cloudflare 免费架构的韩汉混写转换器 (국한문혼용 변환기)",
       "homepage": "https://hanja.arrow36.com",
       "has_pages": false,
-      "language": "JavaScript",
+      "language": "Python",
       "topics": [
         "cloudflare-d1",
         "cloudflare-workers",
